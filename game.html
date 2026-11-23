@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140626">
+<title>ئاسمانی دڵەکان 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#f6c870;--cream:#fff1dc}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{
+    background:linear-gradient(180deg,#0d0420 0%,#2a0e44 55%,#6a1b4d 100%);color:var(--cream);
+    font-family:'Amiri','Vazirmatn','Noto Naskh Arabic',Tahoma,serif;line-height:1.9;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  #cv{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+  .hud{position:fixed;z-index:3;top:max(56px,calc(env(safe-area-inset-top) + 46px));left:0;right:0;text-align:center;pointer-events:none}
+  .slots{display:inline-flex;gap:10px;pointer-events:auto}
+  .slot{
+    width:38px;height:38px;border-radius:50%;border:1.5px dashed rgba(246,200,112,.55);background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:transparent;cursor:default;padding:0;
+    transition:background .5s,color .5s,transform .3s;
+  }
+  .slot.on{border:1.5px solid var(--gold);background:radial-gradient(circle,#ffe2a1,#d9893a);color:#4a1a2a;cursor:pointer;box-shadow:0 0 14px rgba(246,200,112,.6)}
+  .slot.on:active{transform:scale(.9)}
+  .hint{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.85rem;color:#f3d9c8;margin-top:6px;transition:opacity 1.2s}
+  .cnt{font-family:'Vazirmatn',sans-serif;font-size:.78rem;color:#ffb6cf;opacity:.85}
+
+  /* the two of us */
+  .me{
+    position:fixed;z-index:2;bottom:max(34px,env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:'Vazirmatn',sans-serif;font-weight:800;font-size:1.7rem;color:#3a1220;
+    transform:translateX(-50%);transition:left 2.2s cubic-bezier(.5,0,.2,1);pointer-events:none;
+  }
+  #d{background:radial-gradient(circle at 35% 30%,#ffe2a1,#e09a3a);box-shadow:0 0 28px rgba(246,200,112,.65)}
+  #s{background:radial-gradient(circle at 35% 30%,#ffc2d6,#e0436f);box-shadow:0 0 28px rgba(255,100,150,.65);color:#4a0e26}
+  .me.near{animation:sway 3s ease-in-out infinite}
+  @keyframes sway{50%{transform:translateX(-50%) translateY(-6px)}}
+
+  /* feeling card */
+  #card{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,2,16,.72);
+    opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+  #card.open{opacity:1;visibility:visible}
+  .clouds{position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(60% 35% at 25% 30%,#4a4358,transparent 70%),radial-gradient(70% 40% at 78% 55%,#3b3550,transparent 70%),radial-gradient(60% 30% at 40% 82%,#554c63,transparent 70%)}
+  .clouds.go{animation:clr 4.2s ease .6s forwards;opacity:.95}
+  @keyframes clr{to{opacity:0}}
+  .box{
+    position:relative;max-width:440px;width:100%;text-align:center;padding:30px 24px 24px;border-radius:26px;
+    background:linear-gradient(160deg,rgba(77,16,48,.96),rgba(122,27,69,.96));border:1px solid rgba(246,200,112,.6);box-shadow:0 18px 50px rgba(0,0,0,.55);
+    transform:scale(.92);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)
+  }
+  #card.open .box{transform:none}
+  .box.glow{animation:glow 3s ease 1.2s forwards}
+  @keyframes glow{40%{box-shadow:0 0 70px rgba(255,226,161,.8),0 18px 50px rgba(0,0,0,.55)}}
+  .box .e{font-size:2.4rem}
+  .box h2{margin:.1em 0 .3em;font-size:1.45rem;color:var(--gold);line-height:1.6}
+  .box p{margin:0;font-size:clamp(1.25rem,5.4vw,1.55rem);line-height:2.1;min-height:7em}
+  .cur::after{content:'|';color:var(--gold);animation:bl .8s steps(2) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .btn{
+    font-family:'Vazirmatn',sans-serif;font-weight:600;font-size:.95rem;color:#3a1220;margin-top:14px;cursor:pointer;
+    background:linear-gradient(135deg,#ffe2a1,#f1b255);border:none;border-radius:999px;padding:9px 26px;
+  }
+  .btn:active{transform:scale(.95)}
+
+  /* finale */
+  #fin{position:fixed;z-index:4;left:0;right:0;top:30%;text-align:center;padding:0 22px;pointer-events:none;opacity:0;transition:opacity 2.5s ease 1.8s}
+  #fin.show{opacity:1}
+  #fin .big{font-size:4.2rem;line-height:1.3;animation:beat 1.7s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,90,140,.8))}
+  #fin h2{margin:.2em 0;font-size:clamp(1.6rem,7vw,2.2rem);color:var(--gold);line-height:1.7}
+  #fin p{margin:0;font-size:1.2rem;color:#ffe9d2}
+  #fin button{pointer-events:auto;margin-top:16px;font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.8rem;color:#f3d9c8;background:none;border:1px solid rgba(246,200,112,.4);border-radius:999px;padding:4px 14px;cursor:pointer}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.me.near,#fin .big{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div class="hud">
+  <div class="slots" id="slots"></div>
+  <div class="hint" id="hint">دڵە زێڕینەکان بگرە، هەستەکانم تێیاندایە ✨</div>
+  <div class="cnt" id="cnt"></div>
+</div>
+
+<div class="me" id="d" style="left:12%">D</div>
+<div class="me" id="s" style="left:88%">S</div>
+
+<div id="fin">
+  <div class="big">🫂</div>
+  <h2>باوەشەکە کۆتایی نایەت</h2>
+  <p>هەموو هەستەکانم دۆزییەوە، و ئێستا ئێمە پێکەوەین 💗</p>
+  <button id="again">دووبارە یاری بکە</button>
+</div>
+
+<div id="card">
+  <div class="clouds" id="clouds"></div>
+  <div class="box" id="box">
+    <div class="e" id="ce"></div>
+    <h2 id="ct"></h2>
+    <p id="cp"></p>
+    <button class="btn" id="cb">بە دڵمە 💗</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const toKu = v => String(v).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+  /* =========================================================
+     ✍️  هەستەکان: دەتوانیت وشەکانیان لێرە بگۆڕیت
+     fx: type = پیت بە پیت (بە وەستان) | clouds = هەورەکان لادەچن | fade = هێدی دەردەکەوێت
+     ========================================================= */
+  const FEEL = [
+    {e:'🤍', t:'کاتێک قسەم نامێنێ', fx:'type',
+     x:'هەر کاتێک دەتبینم... زمانم دەوەستێت و وشەکان لە بەر جوانی تۆ ون دەبن. تەنیا دڵم دەمێنێتەوە، کە بێ دەنگ بۆ تۆ دەدوێت 💗'},
+    {e:'🌤️', t:'ئارامیی دڵم', fx:'clouds',
+     x:'کاتێک قسەی خۆشم بۆ دەکەیت، هەموو هەورێکی ناو دڵم لادەچێت. ئاسوودە و دڵخۆش دەبم، وەک ئەوەی هەرگیز خەمم نەبووبێت. دەنگت ڕووناکی ڕۆحمە ☀️'},
+    {e:'💍', t:'خۆشەویستییەک بێ وێنە', fx:'fade',
+     x:'ئەو خۆشەویستییەی من بۆ تۆم هەیە، هەتا ئێستا بۆ هیچ کەسێکم نەبووە. تۆ یەکەم و ڕاستەقینەترین خۆشەویستیمی، و دڵم تەنیا بە ناوی تۆ دەزانێت چۆن بخۆشەویستێت ❤️'},
+    {e:'🌙', t:'ژیانم لەگەڵ تۆ', fx:'fade',
+     x:'لەو ڕۆژەوە هاتیت بۆ ژیانم، ژیانم بەرەو خۆشی چووە و هەموو ڕۆژێکم بووە بە ئاسمانێکی پڕ ئەستێرە. هیوادارم خودا هەمیشە تۆم بۆ بهێڵێتەوە 🤲'},
+    {e:'🫂', t:'تامەزرۆی باوەشت', fx:'fade',
+     x:'تامەزرۆی یەک باوەشتم... باوەشێک کە دونیای تێدا بوەستێت و حەز دەکەم هەرگیز کۆتایی نەیەت، با هەتا هەتایە لە ناویدا بمێنمەوە 💞'}
+  ];
+
+  /* ---------- state ---------- */
+  const KEY = 'sumaya_game_v1';
+  let found = [];
+  try { found = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { found = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(found)); } catch (e) {} };
+  let hearts = [], parts = [], stars = [], caught = 0, cardOpen = false, goldTimer = 3, spawnT = 0, W, H, last = 0;
+  const cv = $('cv'), g = cv.getContext('2d');
+
+  /* ---------- slots + characters ---------- */
+  function renderSlots(){
+    const box = $('slots'); box.innerHTML = '';
+    FEEL.forEach((f, i) => {
+      const b = document.createElement('button'); const on = found.includes(i);
+      b.className = 'slot' + (on ? ' on' : ''); b.textContent = on ? f.e : '♥'; b.disabled = !on;
+      b.setAttribute('aria-label', on ? f.t : 'هێشتا نەدۆزراوەتەوە');
+      if (on) b.addEventListener('click', () => openCard(i, true));
+      box.appendChild(b);
+    });
+    const p = found.length / FEEL.length, done = found.length === FEEL.length;
+    $('d').style.left = (12 + p * 34 + (done ? 1 : 0)) + '%';
+    $('s').style.left = (88 - p * 34 - (done ? 1 : 0)) + '%';
+    $('d').classList.toggle('near', done); $('s').classList.toggle('near', done);
+    $('cnt').textContent = caught ? 'دڵی گیراو: ' + toKu(caught) : '';
+  }
+
+  /* ---------- canvas ---------- */
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({length: 70}, () => ({x: Math.random() * W, y: Math.random() * H * .8, r: .5 + Math.random() * 1.4, p: Math.random() * 6.3}));
+  }
+  function heart(x, y, s){
+    g.beginPath(); g.moveTo(x, y + s * .9);
+    g.bezierCurveTo(x - s * 1.6, y - s * .2, x - s * .6, y - s * 1.2, x, y - s * .4);
+    g.bezierCurveTo(x + s * .6, y - s * 1.2, x + s * 1.6, y - s * .2, x, y + s * .9); g.closePath();
+  }
+  function spawn(gold, idx){
+    const s = gold ? 20 : 8 + Math.random() * 9;
+    hearts.push({x: 30 + Math.random() * (W - 60), y: -30, s: s, vy: gold ? 62 : 55 + Math.random() * 60, ph: Math.random() * 6.3, gold: gold, idx: idx,
+      hue: 330 + Math.random() * 25, a: .55 + Math.random() * .35});
+  }
+  function burst(x, y, gold){
+    for (let i = 0; i < (gold ? 26 : 8); i++){
+      const a = Math.random() * 6.3, v = 40 + Math.random() * (gold ? 160 : 90);
+      parts.push({x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, l: 1, gold: gold});
+    }
+  }
+  function gather(){
+    // hearts drift toward the hug once everything is found
+  }
+  function frame(t){
+    const dt = Math.min((t - last) / 1000 || 0, .05); last = t;
+    g.clearRect(0, 0, W, H);
+    for (const q of stars){ q.p += dt * 1.5; g.fillStyle = 'rgba(255,235,190,' + (.25 + .5 * Math.abs(Math.sin(q.p))) + ')'; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 6.3); g.fill(); }
+    const done = found.length === FEEL.length;
+    if (!cardOpen){
+      spawnT -= dt; if (spawnT <= 0){ spawn(false); spawnT = done ? .5 : .42 + Math.random() * .3; }
+      if (!done){
+        goldTimer -= dt;
+        if (goldTimer <= 0 && !hearts.some(h => h.gold)){
+          const left = FEEL.map((_, i) => i).filter(i => !found.includes(i));
+          spawn(true, left[Math.floor(Math.random() * left.length)]); goldTimer = 5;
+        }
+      }
+      for (const h of hearts){ h.y += h.vy * dt; h.ph += dt * 2; h.x += Math.sin(h.ph) * 18 * dt; }
+      hearts = hearts.filter(h => h.y < H + 40);
+    }
+    for (const h of hearts){
+      const pulse = h.gold ? 1 + .1 * Math.sin(h.ph * 3) : 1;
+      g.save();
+      if (h.gold){
+        g.shadowColor = 'rgba(255,215,120,.95)'; g.shadowBlur = 26;
+        const gr = g.createLinearGradient(h.x - h.s, h.y - h.s, h.x + h.s, h.y + h.s); gr.addColorStop(0, '#fff0b8'); gr.addColorStop(1, '#e8a03a'); g.fillStyle = gr;
+      } else { g.fillStyle = 'hsla(' + h.hue + ',85%,66%,' + h.a + ')'; }
+      heart(h.x, h.y, h.s * pulse); g.fill(); g.restore();
+    }
+    for (const p of parts){ p.l -= dt * 1.4; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt;
+      g.fillStyle = p.gold ? 'rgba(255,226,140,' + Math.max(p.l, 0) + ')' : 'rgba(255,150,190,' + Math.max(p.l, 0) + ')'; g.beginPath(); g.arc(p.x, p.y, 2.2, 0, 6.3); g.fill(); }
+    parts = parts.filter(p => p.l > 0);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- tap ---------- */
+  cv.addEventListener('pointerdown', e => {
+    if (cardOpen) return;
+    const x = e.clientX, y = e.clientY;
+    for (let i = hearts.length - 1; i >= 0; i--){
+      const h = hearts[i], r = h.s * 1.7 + 12;
+      if ((x - h.x) * (x - h.x) + (y - h.y) * (y - h.y) < r * r){
+        hearts.splice(i, 1); burst(h.x, h.y, h.gold);
+        if (h.gold){
+          if (navigator.vibrate) try { navigator.vibrate(40); } catch (er) {}
+          if (!found.includes(h.idx)){ found.push(h.idx); save(); }
+          renderSlots(); setTimeout(() => openCard(h.idx, false), 450);
+        } else { caught++; renderSlots(); $('hint').style.opacity = 0; }
+        return;
+      }
+    }
+  });
+
+  /* ---------- feeling card ---------- */
+  let typer = null;
+  function openCard(i, review){
+    const f = FEEL[i]; cardOpen = true;
+    $('ce').textContent = f.e; $('ct').textContent = f.t;
+    const p = $('cp'); p.textContent = ''; p.classList.remove('cur'); clearTimeout(typer);
+    const cl = $('clouds'), bx = $('box');
+    cl.classList.remove('go'); bx.classList.remove('glow'); void cl.offsetWidth;
+    if (f.fx === 'clouds'){ cl.classList.add('go'); bx.classList.add('glow'); }
+    $('card').classList.add('open');
+    if (f.fx === 'type' && !review){
+      p.classList.add('cur'); let k = 0; const chars = Array.from(f.x);
+      (function next(){
+        if (k >= chars.length){ p.classList.remove('cur'); return; }
+        const c = chars[k++]; p.textContent += c;
+        let d = 70 + Math.random() * 60;
+        if (c === '.') d = 650; else if (c === '،' || c === ' ' && Math.random() < .08) d = 420;
+        typer = setTimeout(next, d);
+      })();
+    } else {
+      p.style.opacity = 0; p.style.transition = 'opacity 1.6s ease .5s'; p.textContent = f.x;
+      requestAnimationFrame(() => requestAnimationFrame(() => { p.style.opacity = 1; }));
+    }
+  }
+  $('cb').addEventListener('click', () => {
+    clearTimeout(typer); $('card').classList.remove('open'); cardOpen = false;
+    if (found.length === FEEL.length) setTimeout(showFinale, 700);
+  });
+
+  /* ---------- finale ---------- */
+  function showFinale(){ $('fin').classList.add('show'); }
+  $('again').addEventListener('click', () => {
+    found = []; save(); caught = 0; hearts = []; goldTimer = 2;
+    $('fin').classList.remove('show'); $('hint').style.opacity = 1; renderSlots();
+  });
+
+  addEventListener('resize', resize); resize(); renderSlots();
+  if (found.length === FEEL.length){ $('hint').style.opacity = 0; showFinale(); }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
