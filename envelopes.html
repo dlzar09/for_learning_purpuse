@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a1e">
+<title>کاتێک... بیکەرەوە 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#f6c870;--cream:#fff1dc;--wine:#4d1030}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  html{background:#2a0a1e}
+  body{
+    background:linear-gradient(165deg,#2a0a1e 0%,#4d1030 55%,#7a1b45 100%) fixed;color:var(--cream);
+    font-family:'Amiri','Vazirmatn','Noto Naskh Arabic',Tahoma,serif;line-height:1.9;overflow-x:hidden;
+  }
+  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:max(64px,calc(env(safe-area-inset-top) + 52px)) 18px 80px;text-align:center}
+  .em{font-size:3rem}
+  h1{font-size:clamp(1.9rem,8.4vw,2.7rem);margin:.1em 0 .1em;color:var(--gold);line-height:1.6}
+  .sub{font-family:'Vazirmatn',sans-serif;font-size:.92rem;color:#ffe2a1;margin-bottom:8px}
+  .prog{font-family:'Vazirmatn',sans-serif;font-size:.8rem;color:#ffd0dc;margin-bottom:26px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+  .env{position:relative;cursor:pointer;opacity:0;transform:translateY(18px);animation:up .8s ease forwards}
+  @keyframes up{to{opacity:1;transform:none}}
+  .body{position:relative;aspect-ratio:1.45;border-radius:10px;background:#f7e3c4;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .35s}
+  .env:active .body{transform:scale(.96)}
+  .body:before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.4%,#e9cfa6 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.4%,#e9cfa6 50%) right/50% 100% no-repeat}
+  .flap{position:absolute;top:0;left:0;right:0;height:58%;background:#efd4ab;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease}
+  .seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4475f,#8e1530);display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:opacity .4s,transform .5s}
+  .lbl{font-size:1.02rem;margin-top:8px;line-height:1.6}
+  .env.opened .flap{transform:rotateX(180deg)}
+  .env.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
+  .env.opened .body:after{content:"✓ کراوەتەوە";position:absolute;bottom:6px;left:0;right:0;font-family:'Vazirmatn',sans-serif;font-size:.7rem;color:#8e1530}
+  .env.wide{grid-column:1/-1}
+  .env.wide .body{aspect-ratio:2.4;max-width:300px;margin:0 auto}
+
+  /* letter overlay */
+  #ov{position:fixed;inset:0;z-index:10;background:rgba(26,6,18,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+  #ov.show{display:flex;animation:fi .4s ease}
+  @keyframes fi{from{opacity:0}}
+  .paper{position:relative;width:100%;max-width:440px;max-height:86vh;overflow-y:auto;background:#fff4e2;color:#4a1428;border-radius:16px;padding:34px 24px 26px;box-shadow:0 25px 60px rgba(0,0,0,.5);animation:pop .6s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes pop{from{transform:translateY(60px) scale(.9);opacity:0}}
+  .paper h2{margin:0 0 14px;color:#8e1530;font-size:1.5rem}
+  .x{position:absolute;top:8px;left:12px;background:none;border:none;font-size:1.6rem;color:#8e1530;cursor:pointer}
+  .ln{font-size:clamp(1.15rem,5vw,1.4rem);line-height:2.05;margin:0 0 .7em;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .9s,transform .9s,filter .9s}
+  .ln.vis{opacity:1;transform:none;filter:none}
+  .ln em{font-style:normal;color:#c0284a;font-weight:700}
+  .hint{font-family:'Vazirmatn',sans-serif;font-size:.78rem;color:#a0566c;margin-top:6px;animation:bl 1.6s infinite}
+  @keyframes bl{50%{opacity:.35}}
+  .sign{font-size:1.3rem;color:#8e1530;margin-top:18px;opacity:0;transition:opacity 1s}
+  .sign.vis{opacity:1}
+  .btn{font-family:'Vazirmatn',sans-serif;background:linear-gradient(135deg,#e04d6b,#9b1b3a);color:#fff;border:none;border-radius:999px;padding:11px 26px;font-size:1rem;margin:6px;cursor:pointer;position:relative}
+  .btn.alt{background:#e8cfd6;color:#8e1530}
+
+  /* hug */
+  .hug{margin:16px auto 4px;width:120px;height:120px;position:relative;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+  .hug svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .hug .h{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform .2s}
+  .hug.hold .h{transform:scale(1.15);animation:beat .7s infinite}
+  @keyframes beat{50%{transform:scale(1.28)}}
+  /* kisses */
+  .kz{position:fixed;z-index:20;pointer-events:none;font-size:2rem;animation:fly 1.8s ease-out forwards}
+  @keyframes fly{to{transform:translateY(-220px) scale(1.4) rotate(var(--r));opacity:0}}
+  .kpad{margin:14px auto 4px;padding:22px 10px;border:2px dashed #e09aac;border-radius:14px;font-family:'Vazirmatn',sans-serif;font-size:.9rem;color:#a0566c;cursor:pointer;user-select:none}
+  .big{font-size:1.25rem;color:#c0284a;margin-top:12px;min-height:1.6em}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <div class="em">💌</div>
+  <h1>کاتێک... بیکەرەوە</h1>
+  <div class="sub">هەر کاتێک پێویستت پێم بوو، زەرفێک بکەرەوە، من لە ناویدام 💗</div>
+  <div class="prog" id="prog"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="ov"><div class="paper" id="paper"></div></div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const fa = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+  /* =========================================================
+     ✍️  زەرفەکان لێرەن. بۆ زیادکردنی زەرفێکی نوێ، یەکێک کۆپی بکە.
+     وشە گرنگەکان بکە ناو دوو ئەستێرە: *وشە*
+     extra: 'hug' = دڵی ڕاگرتن بۆ باوەش، 'kiss' = ناردنی ماچ،
+            'angry' = دوو دوگمەی ئاشتبوونەوە
+     ========================================================= */
+  const ENVS = [
+    {id:'miss', seal:'💗', label:'کاتێک بیرم دەکەیت', lines:[
+      'سومەیە گیان، ئەگەر ئەم زەرفەت کردەوە، واتە ئێستا بیرم دەکەیت 🥹',
+      'بزانە کە لە هەمان ئەم چرکەیەدا، منیش *بیرت دەکەم*',
+      'دووری تەنیا ماوەیەکە لە نێوان دوو جەستەدا، بەڵام دڵەکانمان هەمیشە *لە تەنیشت یەکن*',
+      'چاوەکانت دابخە... وای دابنێ سەرت لەسەر شانمە، و پەنجەکانم لە ناو قژتدان',
+      'و ماچێکی هێدی لەسەر نێوچەوانت دادەنێم، وەک بڵێم: *من لێرەم*',
+      'هەمیشە لێرەم، هەمیشە هی تۆم 💗'
+    ]},
+    {id:'hug', seal:'🫂', label:'کاتێک تامەزرۆی باوەشمی', extra:'hug', lines:[
+      'دەزانم ئێستا *باوەشێکت* دەوێت...',
+      'ئەگەر لە تەنیشتت بوومایە، بێ یەک وشە دەمگرتیتە ناو باوەشم',
+      'توند، گەرم، و هێدی... هەتا هەموو ماندووبوونی ڕۆژەکەت لە ناو باوەشمدا *بتوێتەوە*',
+      'سەرت لەسەر سنگم، و گوێت لە دڵمە کە بە ناوی تۆوە لێدەدات',
+      'باوەشێک کە دونیا تێیدا بوەستێت، و نەمەوێت هەرگیز بەرت بدەم',
+      'ئێستا ئەو دڵەی خوارەوە بپەستێوە، و پەنجەت لێ هەڵمەگرە 👇'
+    ]},
+    {id:'kiss', seal:'💋', label:'کاتێک ماچێکت دەوێت', extra:'kiss', lines:[
+      'ئەم زەرفە پڕە لە *ماچ* 💋',
+      'ماچێک لەسەر نێوچەوانت، بۆ ئەوەی بزانیت چەند خۆشم دەوێیت و چەند ڕێزت لێ دەگرم',
+      'ماچێک لەسەر *چاوە سەوزەکانت*، چونکە ئەوان یەکەم شت بوون دڵیان بردم',
+      'ماچێک لەسەر دەستەکانت، ئەو دەستانەی خواردن ئامادە دەکەن و ڕەسمی جوان دەکێشن',
+      'ماچێک لەسەر ڕوومەتت، هەر کاتێک بزە دەکەیت',
+      'و ماچێکی تر... ئەوەیان بۆ ئەو ڕۆژە هەڵدەگرم کە *بە ڕاستی* لە تەنیشتم دەبیت 😌',
+      'ئێستا نۆرەی تۆیە: لە چوارگۆشەکەی خوارەوە بدە و ماچم بۆ بنێرە 👇'
+    ]},
+    {id:'sleep', seal:'🌙', label:'کاتێک خەوت لێ ناکەوێت', lines:[
+      'هێشتا خەبەریت، گیانەکەم؟ 🌙',
+      'سەرت لەسەر سەرینەکە دابنێ، و وای دابنێ ئەو سەرینە *سنگی منە*',
+      'گوێ لە لێدانی دڵم بگرە... هەر لێدانێک ناوی تۆ دەڵێت: سو... مە... یە...',
+      'باوەشت پێدا دەکەم، و دەستم بە هێدی بە قژتدا دێنم، هەتا چاوەکانت قورس دەبن',
+      'ماچێک لە نێوچەوانت... ماچێک لە سەر چاوەکانت...',
+      'شەوت باش، *گیانی من* 💗 و سبەی بەیانی، یەکەم "بەیانیت باش" هەر لە تۆوە دێت ☀️'
+    ]},
+    {id:'sad', seal:'🤍', label:'کاتێک خەمباریت', lines:[
+      'کێ دڵی جوانی تۆی شکاندووە؟ پێم بڵێ 😤',
+      'گیانەکەم، فرمێسکەکانت بە من بسپێرە',
+      'ئەگەر لێرە بوومایە، دەستەکانتم دەگرت و نەمدەهێشت هیچ خەمێک نزیکت ببێتەوە',
+      'دەمگرتیتە ناو باوەشم، و فرمێسکەکانتم بە ماچ دەسڕییەوە، هەتا گریانەکەت دەبوو بە *بزە*',
+      'هەمیشە لە بیرت بێت: تۆ هەرگیز تەنیا نیت، *من لێرەم*، ئەمڕۆ و هەموو ڕۆژێک',
+      'ئێستا تەلەفۆنەکەت هەڵبگرە و پەیوەندیم پێوە بکە، دەمەوێت دەنگت ببیستم 📞'
+    ]},
+    {id:'angry', seal:'🙈', label:'کاتێک لێم توڕەیت', extra:'angry', lines:[
+      'ئۆی... دەزانم ئێستا لێم توڕەیت 🙈',
+      'مافی خۆتە، و ببورە ئەگەر بە هەر شتێک دڵتم ئێشاند',
+      'بەڵام بزانە، تەنانەت کاتێک توڕەیت، هەر *جوانترینی* 😅',
+      'دەمەوێت ئێستا باوەشت پێدا بکەم هەتا توڕەییەکەت دەڕوات',
+      'جا با ئەم شەڕە بە *ماچێک* کۆتایی پێ بهێنین؟ 😌'
+    ]},
+    {id:'much', seal:'♾️', label:'کاتێک دەتەوێت بزانیت چەندم خۆشدەوێیت', lines:[
+      'دەتەوێت بزانیت چەندم خۆشدەوێیت؟',
+      'بە ئەندازەی ئەستێرەکانی ئاسمان؟ کەمە...',
+      'بە ئەندازەی دڵۆپەکانی باران؟ ئەوەش کەمە...',
+      'ئەوەندە کە ئەگەر هەموو ژیانم ببێتە *یەک باوەش*، هێشتا بەس نییە بۆ دەربڕینی',
+      'ئەوەندە کە هەر ماچێک بۆت دەنێرم، دڵم دەڵێت: *یەکێکی تر*',
+      'تۆ یەکەم و دوایین خۆشەویستیمی، سومەیەکەم 💗'
+    ]},
+    {id:'future', seal:'💍', wide:true, label:'کاتێک بیر لە داهاتوومان دەکەیتەوە', lines:[
+      'ئەم زەرفە بۆ ئەو ڕۆژەیە کە هەردووکمان چاوەڕێی دەکەین 💍',
+      'ڕۆژێک دێت، دەستت دەگرم، و هەرگیز *بەری نادەم*',
+      'یەکەم باوەشی ڕاستەقینەمان... یەکەم ماچمان... هەموویان بەڵێنن کە لە ناو دڵمدا هەڵمگرتوون',
+      'و هەموو بەیانییەک لە تەنیشتی تۆ چاوەکانم دەکەمەوە، و "بەیانیت باش" بە ماچێک دەڵێم',
+      'هەتا ئەو ڕۆژە، ئەم ماڵپەڕە *باوەشی منە* بۆ تۆ',
+      'ئەوەی لە ٤/١٠/٢٠٢٦ دەستی پێکرد، هەرگیز کۆتایی نایەت ♾️'
+    ]}
+  ];
+  const SIGN = 'دڵزار 💗';
+  /* ========================================================= */
+
+  const KEY = 'envOpened';
+  let opened = [];
+  try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch(e){} };
+  const prog = () => $('prog').textContent = fa(opened.length) + ' لە ' + fa(ENVS.length) + ' زەرف کراوەتەوە';
+
+  const grid = $('grid');
+  ENVS.forEach((e, i) => {
+    const d = document.createElement('div');
+    d.className = 'env' + (e.wide ? ' wide' : '') + (opened.includes(e.id) ? ' opened' : '');
+    d.style.animationDelay = (i * .09) + 's';
+    d.innerHTML = '<div class="body"><div class="flap"></div><div class="seal"></div></div><div class="lbl"></div>';
+    d.querySelector('.seal').textContent = e.seal;
+    d.querySelector('.lbl').textContent = e.label;
+    d.addEventListener('click', () => openEnv(e, d));
+    grid.appendChild(d);
+  });
+  prog();
+
+  function rich(el, t){
+    t.split('*').forEach((p, i) => {
+      if (!p) return;
+      if (i % 2){ const m = document.createElement('em'); m.textContent = p; el.appendChild(m); }
+      else el.appendChild(document.createTextNode(p));
+    });
+  }
+
+  const ov = $('ov'), paper = $('paper');
+  let busy = false;
+  function openEnv(e, card){
+    if (busy) return; busy = true;
+    if (navigator.vibrate) try { navigator.vibrate(25); } catch(x){}
+    card.classList.add('opened');
+    if (!opened.includes(e.id)){ opened.push(e.id); save(); prog(); }
+    setTimeout(() => { busy = false; showLetter(e); }, 650);
+  }
+
+  function showLetter(e){
+    paper.innerHTML = '';
+    const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'داخستن');
+    x.onclick = close; paper.appendChild(x);
+    const h = document.createElement('h2'); h.textContent = e.seal + ' ' + e.label; paper.appendChild(h);
+    const nodes = e.lines.map(t => { const d = document.createElement('div'); d.className = 'ln'; rich(d, t); paper.appendChild(d); return d; });
+    const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'پەنجە لە نامەکە بدە بۆ دێڕی دواتر'; paper.appendChild(hint);
+    const sign = document.createElement('div'); sign.className = 'sign'; sign.textContent = SIGN;
+    const extra = document.createElement('div');
+    paper.appendChild(extra); paper.appendChild(sign);
+    ov.classList.add('show');
+    let k = 0;
+    const next = () => {
+      if (k < nodes.length){
+        nodes[k++].classList.add('vis');
+        nodes[k - 1].scrollIntoView({behavior:'smooth', block:'nearest'});
+        if (k === nodes.length){ hint.remove(); paper.onclick = null; finish(e, extra, sign); }
+      }
+    };
+    next();
+    paper.onclick = ev => { if (ev.target !== x) next(); };
+  }
+
+  function finish(e, box, sign){
+    if (e.extra === 'hug') hug(box, sign);
+    else if (e.extra === 'kiss') kiss(box, sign);
+    else if (e.extra === 'angry') angry(box, sign);
+    else sign.classList.add('vis');
+    setTimeout(() => (box.firstChild ? box : sign).scrollIntoView({behavior:'smooth', block:'center'}), 400);
+  }
+
+  function close(){ ov.classList.remove('show'); paper.onclick = null; }
+  ov.addEventListener('click', ev => { if (ev.target === ov) close(); });
+
+  /* ---- باوەش: دڵەکە ڕابگرە ---- */
+  function hug(box, sign){
+    const NEED = 7000, C = 2 * Math.PI * 54;
+    box.innerHTML = '<div class="hug"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#f0d3da" stroke-width="7"/><circle id="hr" cx="60" cy="60" r="54" fill="none" stroke="#d4475f" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg><div class="h">🫂</div></div><div class="big" id="hmsg">دڵەکە ڕابگرە...</div>';
+    const el = box.querySelector('.hug'), ring = box.querySelector('#hr'), msg = box.querySelector('#hmsg');
+    let t0 = 0, acc = 0, raf = 0, done = false;
+    const words = ['باوەشت پێدا دەکەم...', 'توندتر... 🤍', 'هەست بە گەرمییەکەی دەکەیت؟', 'بەرت نادەم... 💞', 'هێشتا... 🫂'];
+    function tick(now){
+      const p = Math.min(1, (acc + now - t0) / NEED);
+      ring.style.strokeDashoffset = C * (1 - p);
+      msg.textContent = words[Math.min(words.length - 1, Math.floor(p * words.length))];
+      if (p >= 1){ done = true; el.classList.remove('hold'); msg.textContent = 'ئەوە باوەشێکی ڕاستەقینە بوو لە منەوە بۆ تۆ 🫂💗 هەر کاتێک ویستت، دووبارەی بکەرەوە'; burst(el, '💗', 14); sign.classList.add('vis'); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    const down = ev => { ev.preventDefault(); ev.stopPropagation(); if (done){ done = false; acc = 0; } el.classList.add('hold'); t0 = performance.now(); raf = requestAnimationFrame(tick); if (navigator.vibrate) try { navigator.vibrate(40); } catch(x){} };
+    const up = () => { if (!el.classList.contains('hold')) return; el.classList.remove('hold'); cancelAnimationFrame(raf); acc += performance.now() - t0; if (!done) msg.textContent = 'بەرت دا! 🥺 دووبارە ڕایبگرە، هێشتا باوەشەکە تەواو نەبووە'; };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up); el.addEventListener('pointerleave', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('contextmenu', ev => ev.preventDefault());
+  }
+
+  /* ---- ماچ: پەنجە بدە ---- */
+  function kiss(box, sign){
+    box.innerHTML = '<div class="kpad">لێرە بدە بۆ ناردنی ماچ 💋</div><div class="big" id="kmsg"></div>';
+    const pad = box.querySelector('.kpad'), msg = box.querySelector('#kmsg');
+    let n = 0;
+    const lines = {3:'گەیشتن! 🥰', 6:'ئای چەند شیرینن 🙈', 10:'هەموو ماچەکانتم وەرگرت، و دوو هێندە بۆت دەگەڕێنمەوە 💋💋', 20:'باشە باشە... دڵم توایەوە 😍'};
+    pad.addEventListener('click', ev => {
+      ev.stopPropagation(); n++;
+      fly(ev.clientX, ev.clientY, '💋');
+      if (navigator.vibrate) try { navigator.vibrate(15); } catch(x){}
+      pad.textContent = fa(n) + ' ماچ نێردرا 💋';
+      if (lines[n]) msg.textContent = lines[n];
+      if (n === 10){ burst(pad, '💗', 12); sign.classList.add('vis'); }
+    });
+  }
+
+  /* ---- توڕەیی: ئاشتبوونەوە ---- */
+  function angry(box, sign){
+    box.innerHTML = '<div style="position:relative;min-height:120px;margin-top:10px"><button class="btn" id="yes">باشە، لێت خۆش بووم 💗</button><button class="btn alt" id="no">نەخێر 😤</button></div><div class="big" id="amsg"></div>';
+    const yes = box.querySelector('#yes'), no = box.querySelector('#no'), msg = box.querySelector('#amsg');
+    const run = ['دڵنیایت؟ 🥺', 'تکایە سومەیە...', 'ناتگرم 😜', 'ماچێکت پێ دەدەم 😌'];
+    let r = 0, s = 1;
+    no.addEventListener('click', ev => {
+      ev.stopPropagation();
+      no.textContent = run[r++ % run.length];
+      no.style.position = 'absolute'; no.style.top = (Math.random() * 70) + 'px'; no.style.left = (Math.random() * 45) + '%';
+      s += .15; yes.style.transform = 'scale(' + s + ')';
+    });
+    yes.addEventListener('click', ev => {
+      ev.stopPropagation();
+      no.remove(); yes.remove();
+      msg.textContent = 'دەمزانی! ئێستا باوەشێکی توند و ماچێک لەسەر ڕوومەتت 🫂💋 خۆشم دەوێیت';
+      burst(msg, '💋', 14); sign.classList.add('vis');
+    });
+  }
+
+  function fly(x, y, ch){
+    const s = document.createElement('div'); s.className = 'kz'; s.textContent = ch;
+    s.style.left = (x - 16) + 'px'; s.style.top = (y - 20) + 'px'; s.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1900);
+  }
+  function burst(el, ch, n){
+    const r = el.getBoundingClientRect();
+    for (let i = 0; i < n; i++) setTimeout(() => fly(r.left + Math.random() * r.width, r.top + Math.random() * r.height, ch), i * 70);
+  }
+
+  /* ---- دڵە فڕیوەکانی پاشبنەما ---- */
+  (function(){
+    const cv = $('fx'), g = cv.getContext('2d'); let W, H, ps = [];
+    function resize(){
+      const dpr = Math.min(devicePixelRatio || 1, 1.75); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ps = Array.from({length: 40}, () => ({x: Math.random() * W, y: Math.random() * H, s: 6 + Math.random() * 10, vy: .2 + Math.random() * .5, ph: Math.random() * 6.28}));
+    }
+    function heart(x, y, s){
+      g.beginPath(); g.moveTo(x, y + s * .3);
+      g.bezierCurveTo(x, y, x - s * .5, y, x - s * .5, y + s * .3);
+      g.bezierCurveTo(x - s * .5, y + s * .6, x, y + s * .8, x, y + s);
+      g.bezierCurveTo(x, y + s * .8, x + s * .5, y + s * .6, x + s * .5, y + s * .3);
+      g.bezierCurveTo(x + s * .5, y, x, y, x, y + s * .3); g.fill();
+    }
+    function frame(){
+      g.clearRect(0, 0, W, H);
+      for (const q of ps){
+        q.ph += .015; q.y -= q.vy; q.x += Math.sin(q.ph) * .3;
+        if (q.y < -20){ q.y = H + 20; q.x = Math.random() * W; }
+        g.fillStyle = 'rgba(255,170,190,' + (.12 + .3 * Math.abs(Math.sin(q.ph))) + ')';
+        heart(q.x, q.y, q.s);
+      }
+      requestAnimationFrame(frame);
+    }
+    addEventListener('resize', resize); resize(); requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>
