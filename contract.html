@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a1e">
+<title>پەیمانی ئێمە 📜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#f6c870;--cream:#fff1dc}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:linear-gradient(165deg,#2a0a1e 0%,#4d1030 55%,#7a1b45 100%);color:var(--cream);
+    font-family:'Amiri','Vazirmatn','Noto Naskh Arabic',Tahoma,serif;line-height:1.9;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .dots{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:8px;pointer-events:none}
+  .dots i{width:34px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);transition:background .6s}
+  .dots i.on{background:var(--gold)}
+  .stage{position:fixed;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;text-align:center;padding:max(64px,calc(env(safe-area-inset-top) + 50px)) 16px 24px;overflow-y:auto}
+  .stage.act{display:flex;animation:in .8s ease}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(1.6rem,7vw,2.2rem);color:var(--gold);margin:0;line-height:1.6}
+  .hint{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.88rem;color:#f3d9c8;margin:2px 0 12px}
+  .btn{font-family:'Vazirmatn',sans-serif;font-weight:600;font-size:.95rem;color:#3a1220;margin:14px 0 40px;cursor:pointer;background:linear-gradient(135deg,#ffe2a1,#f1b255);border:none;border-radius:999px;padding:9px 26px;display:none}
+  .btn.show{display:inline-block}
+  /* cards */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px}
+  .cd{position:relative;min-height:150px;border-radius:18px;padding:12px;border:1px solid rgba(246,200,112,.4);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s}
+  .cd:active{transform:scale(.97)}
+  .cd.d{background:linear-gradient(160deg,#6b3c12,#c28a2c)} .cd.s{background:linear-gradient(160deg,#8a1f4c,#d24b78)}
+  .cd .w{position:absolute;top:8px;right:10px;font-family:'Vazirmatn',sans-serif;font-size:.7rem;font-weight:700;color:#ffe2a1}
+  .cd .e{font-size:2.3rem;line-height:1.3} .cd h3{margin:0;font-size:1.05rem;line-height:1.6}
+  .cd .b{display:none;font-size:1rem;line-height:1.8} .cd.on .f{display:none} .cd.on .b{display:block;animation:in .5s ease}
+  /* steps */
+  .meter{width:min(320px,86%);height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin:6px 0 20px}
+  .meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe2a1,#ff6d96);transition:width .8s}
+  .ml{font-family:'Vazirmatn',sans-serif;font-size:.8rem;color:#ffe2a1}
+  #door{font-size:4rem;margin:6px 0}
+  #say{font-size:clamp(1.2rem,5.2vw,1.5rem);min-height:4.5em;max-width:420px;line-height:2}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:400px}
+  .acts button{font-family:'Vazirmatn',sans-serif;font-weight:600;font-size:.95rem;color:var(--cream);background:rgba(255,255,255,.1);border:1px solid rgba(246,200,112,.5);border-radius:16px;padding:14px 6px;cursor:pointer}
+  .acts button:disabled{opacity:.4} .acts button:active{transform:scale(.95)}
+  /* contract */
+  .paper{width:100%;max-width:480px;background:#fff1dc;color:#3a1220;border-radius:14px;padding:18px 18px 12px;text-align:right;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .paper h2{text-align:center;margin:0 0 8px;font-size:1.4rem;color:#7a1b45}
+  .paper p{margin:0 0 .6em;font-size:1.08rem;line-height:1.9}
+  .paper p b{color:#b3265f}
+  .sg{position:relative;width:100%;height:110px;margin-top:6px;border-top:1px dashed #b3265f;background:rgba(246,200,112,.25);border-radius:0 0 10px 10px}
+  #pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .sg span{position:absolute;top:6px;right:10px;font-family:'Vazirmatn',sans-serif;font-size:.75rem;color:#7a1b45;pointer-events:none}
+  #stamp{position:absolute;left:14px;bottom:8px;font-size:3.6rem;opacity:0;transform:scale(2.4) rotate(-14deg);transition:.6s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+  #stamp.on{opacity:1;transform:rotate(-14deg)}
+  #fin{color:var(--gold);font-size:1.25rem;margin-top:14px;opacity:0;transition:opacity 1.5s} #fin.on{opacity:1}
+  #again{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.8rem;color:#f3d9c8;background:none;border:1px solid rgba(246,200,112,.4);border-radius:999px;padding:3px 14px;cursor:pointer;margin:10px 0 70px}
+  /* naz */
+  #naz{position:fixed;z-index:8;left:12px;bottom:max(14px,env(safe-area-inset-bottom));font-family:'Vazirmatn',sans-serif;font-weight:600;font-size:.85rem;color:#3a1220;background:linear-gradient(135deg,#ffc2d6,#ff7aa5);border:none;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(255,100,150,.5)}
+  #naz:active{transform:scale(.92)}
+  #toast{position:fixed;z-index:9;left:16px;right:16px;top:max(34px,calc(env(safe-area-inset-top) + 24px));max-width:440px;margin:0 auto;padding:12px 16px;border-radius:18px;text-align:center;background:rgba(42,10,30,.94);border:1px solid rgba(246,200,112,.55);font-size:1.15rem;line-height:1.9;opacity:0;transform:translateY(-10px);transition:.4s;pointer-events:none}
+  #toast.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="dots" id="dots"><i></i><i></i><i></i></div>
+
+<section class="stage" id="s1">
+  <h1>شتە خۆشەکان و ئەوانی تر 🃏</h1>
+  <p class="hint">هەر کارتێک بپەستێوە و بیکەرەوە</p>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="n1">بڕۆین بۆ ماڵەوە 🚪</button>
+</section>
+
+<section class="stage" id="s2">
+  <h1>کاتی گەڕانەوە بۆ ماڵ 🚪</h1>
+  <p class="hint">D لە دەرگا دەدات. بە ڕێز و بە ڕیزبەندی پێشوازی بکە!</p>
+  <div id="door">🏡</div>
+  <p id="say">ئامادەیت؟ D هاتووەتەوە... 🥹</p>
+  <div class="ml">ئاستی ئاسوودەیی</div>
+  <div class="meter"><b id="mt"></b></div>
+  <div class="acts" id="acts"></div>
+</section>
+
+<section class="stage" id="s3">
+  <h1>پەیماننامەی ئێمە 📜</h1>
+  <p class="hint">بخوێنەوە و ئیمزا بکە</p>
+  <div class="paper" id="paper"></div>
+  <p id="fin">پەسەندکرا! ئەم پەیمانە هەتا هەتایە دەمێنێتەوە 💗</p>
+  <button id="again">دووبارە لە سەرەتاوە</button>
+</section>
+
+<button id="naz">🥺 نازم هەڵبگرە</button>
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  /* =========================================================
+     ✍️  هەموو ڕستەکان لێرەن، دەتوانیت بیانگۆڕیت
+     ========================================================= */
+  const CARDS = [
+    {w:'D', c:'d', e:'🍽️', t:'خواردنی ڕۆژانە', x:'D ڕۆژانە خواردنی خۆشی دەوێت. ئەگەر خواردنەکە خۆش بێت، هەموو کێشەیەک خۆی چارەسەر دەبێت 😄'},
+    {w:'D', c:'d', e:'🫂', t:'بەخێرهاتنەوە', x:'بە قسەی خۆش و باوەش پێشوازی بکرێت، ماندووبوونەکەی لە دەرگا دەمێنێتەوە'},
+    {w:'D', c:'d', e:'🛠️', t:'ئەرکی بچووک', x:'هەر شتێکی پێویست بوو بۆی جێبەجێ بکرێت، D دەبێتە پاشای ماڵەکە 👑'},
+    {w:'D', c:'d', e:'🕊️', t:'مشکیلە نییە', x:'D گارەگار و موناقەشەی نییە. ئەگەر کێشەیەک هەبوو، بە ئارامی و بە چایەک چارەسەر دەکرێت ☕'},
+    {w:'S', c:'s', e:'😋', t:'حەز بە خواردن', x:'S زۆر حەزی لە خواردنە. ئەمە ڕاستییەکی یاساییە و ناگۆڕدرێت 🍰'},
+    {w:'S', c:'s', e:'🛡️', t:'ڕێز و پاراستن', x:'ڕێزی لێ بگیرێت، بپارێزرێت و ئاگاداری بکرێت، وەک گەوهەرێک 💎'},
+    {w:'S', c:'s', e:'💋', t:'نازی هەڵبگیرێت', x:'نازی هەڵبگیرێت، ماچ و باوەش و قسەی خۆشی زۆر لەگەڵ بکرێت. کەمترین بڕ: بێ سنوور 😘'},
+    {w:'S', c:'s', e:'🔇', t:'دەنگ بەرز نا', x:'S حەز بە دەنگ بەرزکردنەوە و موناقەشە ناکات. هەموو شتێک بە دەنگی نزم و دڵێکی گەورە باشترە 🤍'}
+  ];
+  const STEPS = [
+    {b:'🗣️ بەخێرهاتن', s:'بەخێربێیتەوە گیانم! ئەمڕۆ چۆن بوو؟ 💗'},
+    {b:'🫂 باوەش', s:'باوەشێکی درێژ... ماندووبوونەکەت ون بوو 🫂'},
+    {b:'🍽️ خواردن', s:'خواردنێکی گەرم و خۆش، بە خۆشی بیخۆ 😋'},
+    {b:'🛠️ ئەرک', s:'فەرموو، چیت پێویستە؟ فەرمانبەرەکەت ئامادەیە 🫡'}
+  ];
+  const WRONG = ['خواردن بێ بەخێرهاتن؟ 😅 سەرەتا قسەی خۆش!', 'نا نا، یاسای ماڵەوە ڕیزبەندییەکی هەیە 😌 یەکەم ئەوی پێشوو!'];
+  const LAW = [
+    '<b>ماددەی ١:</b> D بەڵێن دەدات ڕۆژانە ڕێز لە S بگرێت، بیپارێزێت و ئاگاداری بێت.',
+    '<b>ماددەی ٢:</b> S بەڵێن دەدات بە قسەی خۆش و باوەش بەخێرهاتنی D بکات و خواردنی خۆشی بۆ ئامادە بکات.',
+    '<b>ماددەی ٣:</b> دەنگ بەرز ناکرێتەوە. هەر کێشەیەک بە ئارامی و بە قسەی نزم چارەسەر دەکرێت، ئەگەر پێویست بوو بە چایەکەوە ☕',
+    '<b>ماددەی ٤:</b> نازی S هەڵدەگیرێت و ماچ و باوەش بێ سنوورن. ئەم ماددەیە هەرگیز ناگۆڕدرێت 😌',
+    '<b>ماددەی ٥:</b> خواردن شتێکی پیرۆزە، و ناپەسەندکردنی خواردنی خۆش بە ڕاستی قەدەغەیە 🍽️'
+  ];
+  const NAZ = ['وەرە باوەشم پێ بکە 🥺', 'ماچێکم بدەرێ... تەنیا یەک. باشە چەند دانە 😌', 'نازم هەڵبگرە، من بچووکی تۆم 🥹', 'من هەمیشە ئاشقی تۆم 💗', 'باشە باشە، هەموو نازەکانت وەرگیراون 😘'];
+  /* ========================================================= */
+
+  const KEY = 'sumaya_contract_v1';
+  let S = {st: 1, signed: false};
+  try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+  let tt;
+  function toast(t, ms){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), ms || 3200); }
+  function go(n){
+    S.st = n; save();
+    document.querySelectorAll('.stage').forEach((s, i) => s.classList.toggle('act', i === n - 1));
+    document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i < n));
+  }
+
+  /* ١: کارتەکان */
+  let opened = 0;
+  CARDS.forEach(c => {
+    const d = document.createElement('div'); d.className = 'cd ' + c.c;
+    d.innerHTML = '<span class="w">' + c.w + '</span><div class="f"><div class="e">' + c.e + '</div><h3>' + c.t + '</h3></div><div class="b">' + c.x + '</div>';
+    d.addEventListener('click', () => { if (!d.classList.contains('on')){ d.classList.add('on'); vib(20); if (++opened === CARDS.length) $('n1').classList.add('show'); } });
+    $('grid').appendChild(d);
+  });
+  $('n1').addEventListener('click', () => go(2));
+
+  /* ٢: ماڵەوە */
+  let step = 0, wr = 0;
+  STEPS.forEach((s, i) => {
+    const b = document.createElement('button'); b.textContent = s.b;
+    b.addEventListener('click', () => {
+      if (i !== step){ $('say').textContent = WRONG[wr++ % 2]; vib([30, 40, 30]); return; }
+      $('say').textContent = s.s; b.disabled = true; step++; vib(30);
+      $('mt').style.width = (step / STEPS.length * 100) + '%';
+      if (step === STEPS.length){ $('door').textContent = '💞'; setTimeout(() => go(3), 3200); }
+    });
+    $('acts').appendChild(b);
+  });
+
+  /* ٣: پەیماننامە */
+  const paper = $('paper');
+  paper.innerHTML = '<h2>پەیماننامەی ئێمە 📜</h2>' + LAW.map(l => '<p>' + l + '</p>').join('') +
+    '<div class="sg"><span>ئیمزای S ✍️ (بە پەنجە)</span><canvas id="pad"></canvas><div id="stamp">💗</div></div>';
+  const pad = $('pad'); let px, drawing = false, len = 0, ready = false;
+  function setPad(){
+    if (ready || stage3() === false) return; const r = pad.getBoundingClientRect(); if (!r.width) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2); pad.width = r.width * dpr; pad.height = r.height * dpr;
+    px = pad.getContext('2d'); px.scale(dpr, dpr); px.strokeStyle = '#7a1b45'; px.lineWidth = 2.6; px.lineCap = 'round'; px.lineJoin = 'round'; ready = true;
+  }
+  const stage3 = () => S.st === 3;
+  const pt = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  pad.addEventListener('pointerdown', e => { setPad(); if (!px || S.signed) return; drawing = true; pad.setPointerCapture(e.pointerId); const p = pt(e); px.beginPath(); px.moveTo(p[0], p[1]); });
+  pad.addEventListener('pointermove', e => {
+    if (!drawing) return; const p = pt(e); px.lineTo(p[0], p[1]); px.stroke(); len++;
+    if (len > 40) sign();
+  });
+  addEventListener('pointerup', () => { drawing = false; });
+  function sign(){
+    if (S.signed) return; S.signed = true; save(); drawing = false; vib([60, 40, 120]);
+    $('stamp').classList.add('on'); $('fin').classList.add('on');
+  }
+  const obs = new MutationObserver(setPad); obs.observe($('s3'), {attributes: true, attributeFilter: ['class']});
+  $('again').addEventListener('click', () => {
+    S = {st: 1, signed: false}; save(); opened = 0; step = 0; len = 0; ready = false;
+    document.querySelectorAll('.cd').forEach(c => c.classList.remove('on')); $('n1').classList.remove('show');
+    document.querySelectorAll('#acts button').forEach(b => b.disabled = false); $('mt').style.width = 0; $('door').textContent = '🏡';
+    $('say').textContent = 'ئامادەیت؟ D هاتووەتەوە... 🥹'; $('stamp').classList.remove('on'); $('fin').classList.remove('on');
+    if (px) px.clearRect(0, 0, pad.width, pad.height); go(1);
+  });
+
+  /* نازم هەڵبگرە */
+  let nz = 0;
+  $('naz').addEventListener('click', () => { toast(NAZ[nz], nz === NAZ.length - 1 ? 4200 : 3000); vib(25); nz = (nz + 1) % NAZ.length; });
+
+  go(S.st >= 1 && S.st <= 3 ? S.st : 1);
+  if (S.signed){ $('stamp').classList.add('on'); $('fin').classList.add('on'); }
+})();
+</script>
+</body>
+</html>
