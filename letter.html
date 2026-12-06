@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a1e">
+<title>ئەگەر دڵت ویست 🕯️</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#f6c870;--cream:#fff1dc}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:linear-gradient(165deg,#2a0a1e 0%,#4d1030 55%,#7a1b45 100%) fixed;color:var(--cream);font-family:'Amiri','Vazirmatn',Tahoma,serif;line-height:1.9;overflow-y:auto}
+  main{max-width:460px;margin:0 auto;padding:max(60px,calc(env(safe-area-inset-top) + 48px)) 18px 70px;text-align:center}
+  h1{font-size:clamp(1.6rem,7vw,2.1rem);color:var(--gold);margin:0 0 6px;line-height:1.6}
+  h2{font-size:1.3rem;color:var(--gold);margin:34px 0 10px;line-height:1.7}
+  .intro{font-size:1.25rem;line-height:2.1;margin:14px 0 22px}
+  .row{display:flex;gap:10px;justify-content:center}
+  .b{font-family:'Vazirmatn',sans-serif;font-weight:600;font-size:.95rem;border-radius:999px;padding:10px 24px;border:1px solid rgba(246,200,112,.5);cursor:pointer;color:var(--cream);background:rgba(255,255,255,.08)}
+  .b.p{color:#3a1220;background:linear-gradient(135deg,#ffe2a1,#f1b255);border:none}
+  #body{display:none} #body.on{display:block}
+  .c{text-align:right;border-radius:18px;padding:14px 16px;margin:0 0 12px;font-size:1.15rem;line-height:2;border:1px solid rgba(246,200,112,.4);background:rgba(255,255,255,.07);opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+  .c.in{opacity:1;transform:none}
+  .c.h{background:linear-gradient(135deg,rgba(122,27,69,.8),rgba(192,56,106,.7))}
+  .c.k{text-align:center;color:var(--gold);font-size:1.25rem;border-color:var(--gold)}
+  #no{display:none;font-size:1.2rem;line-height:2;margin-top:18px} #no.on{display:block}
+</style>
+</head>
+<body>
+<main>
+  <h1>ئەگەر دڵت ویست 🕯️</h1>
+  <div id="ask">
+    <p class="intro">ئەمە بەشێکی ئارەزوومەندانەیە 🕯️<br>ئەگەر دڵت ویست بیخوێنەوە، و ئەگەر نا، هیچ گرفتێک نییە. هیچ شتێک لەسەرت نییە 🤍</p>
+    <div class="row"><button class="b p" id="yes">دەیخوێنمەوە</button><button class="b" id="nop">ئێستا نا</button></div>
+    <p id="no">ڕێک ئاسایییە 🤍 هەر کاتێک دڵت ویست، دەرگاکە کراوەیە.</p>
+  </div>
+  <div id="body"></div>
+</main>
+<script>
+(function(){
+  'use strict';
+  /* ✍️ ڕستەکان: لێرە دەتوانیت بیانگۆڕیت */
+  const SECS = [
+    {h: 'ئەوەی دڵمی پێ خۆشە 💗', k: '', c: [
+      '💭 کاتێک قسەت لەگەڵ دەکەم، ئاگام لە دەوروبەرم و لە دونیا نامێنێت. هەستێکی تایبەت و زۆر خۆشە، و تەنیا لەگەڵ تۆ هەمە 💗',
+      '😂 پێکەنینەکەت هێشتا لە مێشکمدایە، ئەو ڤۆیسە هەڵەیەی کە لەجیاتی ئەوەی بۆ تریسکە بنێریت، بۆ منت نارد. پێکەنینێکی زۆر تایبەت بوو و هەرگیز لە بیرم ناچێتەوە 🤭',
+      '📸 هەموو ڕۆژێک وێنەکەت دەنێریت، و هێشتا باوەڕ ناکەم کە خودا ئەم شتە جوانەی بۆ من ناردووە 🥹']},
+    {h: 'ئەوەی بە ڕاستگۆیی و بە نەرمی دەمەوێت بیڵێم 🤍', k: 'h', c: [
+      '⏳ هەندێک جار لەبەر ئیش و کار درەنگ وەڵامت دەدەمەوە، و ئەمە هیچ کاتێک مانای ئەوە نییە کە گرنگ نیت. ببورە ئەگەر هەستت بە دڵگرانی کرد 🤍',
+      '💗 ئەگەر هەستت کرد گرنگیت پێ نادەم، بزانە ئەمە ڕاست نییە. تۆ لەلام لە سەرووی هەموو شتێکیت، و ئەو هەستە منیش دڵگران دەکات',
+      '🌷 قسەی خۆش هەموو ڕۆژێک بۆ منیش هەندێک جار قورسە، بەڵام دەمەوێت فێری ببم و زیاتر بۆت بڵێم، بە شێوازی خۆم و بە دڵ',
+      '🤝 با هەردووکمان بە نەرمی و بەبێ سکاڵا، زیاتر قسەی خۆش بۆ یەک بکەین. من خۆم لەمەوە دەست پێدەکەم']},
+    {h: 'بەڵێنێکی بچووک 💌', k: '', c: [
+      'کاتێک ئیشم هەبوو و نەمتوانی وەڵامت بدەمەوە، بە کورتی دەڵێم: ئیشم هەیە، بەڵام بیرت دەکەم 💌']}
+  ];
+  const END = 'ئەمانە هەموو بۆ ئەوەن کە بتزانیت چەندە خۆشم دەوێیت و چەندە ڕێزت دەگرم 💗';
+  /* ========================================================= */
+  const body = document.getElementById('body');
+  SECS.forEach(s => {
+    const h = document.createElement('h2'); h.textContent = s.h; body.appendChild(h);
+    s.c.forEach(t => { const d = document.createElement('div'); d.className = 'c ' + s.k; d.textContent = t; body.appendChild(d); });
+  });
+  const e = document.createElement('div'); e.className = 'c k'; e.textContent = END; body.appendChild(e);
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold: .2}) : null;
+  document.getElementById('yes').onclick = () => {
+    document.getElementById('ask').style.display = 'none'; body.classList.add('on');
+    body.querySelectorAll('.c').forEach(c => io ? io.observe(c) : c.classList.add('in'));
+  };
+  document.getElementById('nop').onclick = () => document.getElementById('no').classList.add('on');
+})();
+</script>
+</body>
+</html>

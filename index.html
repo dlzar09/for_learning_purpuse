@@ -34,6 +34,26 @@
   @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.13)}60%{transform:scale(1)}}
   @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
+  .mail{position:relative;width:220px;height:146px;perspective:700px;animation:flt 3s ease-in-out infinite;filter:drop-shadow(0 12px 22px rgba(255,90,140,.45))}
+  @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .mail i,.mail b{position:absolute;display:block}
+  .mail .bk{inset:0;background:#d99a82;border-radius:10px}
+  .mail .ml{left:14px;right:14px;top:8px;height:118px;border-radius:6px;z-index:2;transition:transform .9s ease .4s;box-shadow:0 2px 8px rgba(0,0,0,.25);background:repeating-linear-gradient(#fff6e6 0 17px,#f0d9c0 17px 18px)}
+  .mail .fr{inset:0;z-index:3;border-radius:10px;background:linear-gradient(135deg,#f8d9c4,#e8ae93);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+  .mail .fp{top:0;left:0;width:100%;height:64%;z-index:4;transform-origin:top;background:linear-gradient(#e0997f,#c9765f);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s ease,z-index 0s .35s}
+  .mail .sl{left:50%;top:58%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;z-index:5;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:radial-gradient(circle at 35% 30%,#ff6d8a,#b3123f);box-shadow:0 3px 8px rgba(0,0,0,.4);transition:.4s;animation:beat 1.6s ease-in-out infinite}
+  .door.open .fp{transform:rotateX(180deg);z-index:1}
+  .door.open .ml{transform:translateY(-78px)}
+  .door.open .sl{opacity:0;transform:scale(1.8)}
+  .door.open .mail{animation:none}
+  /* ---------- gifts ---------- */
+  #gifts{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(165deg,#2a0a1e 0%,#4d1030 55%,#7a1b45 100%);transition:opacity 1s,visibility 1s;opacity:0;visibility:hidden}
+  #gifts.show{opacity:1;visibility:visible}
+  #gifts h2{font-size:clamp(1.5rem,7vw,2rem);color:var(--gold);margin:0 0 18px;line-height:1.6}
+  #gl2{font-size:clamp(1.35rem,6vw,1.7rem);line-height:2.1;max-width:420px;min-height:7em;display:flex;align-items:center;justify-content:center;transition:opacity .7s}
+  #gift-go{display:none;font-family:'Vazirmatn',sans-serif;font-weight:600;color:#3a1220;background:linear-gradient(135deg,#ffe2a1,#f1b255);border:none;border-radius:999px;padding:10px 28px;cursor:pointer;margin-top:10px}
+  #gift-skip{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.8rem;color:#f3d9c8;background:none;border:1px solid rgba(246,200,112,.4);border-radius:999px;padding:3px 14px;cursor:pointer}
+  .gl{font-size:1.1rem;color:#ffe2a1;min-height:3.8em;margin:4px 0 8px;transition:opacity .7s;line-height:1.9}
   /* ---------- hub ---------- */
   #hub{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 16px 50px;opacity:0;transition:opacity 1s ease}
   #hub.show{opacity:1}
@@ -86,13 +106,17 @@
 <section id="splash">
   <div class="sp-hi" id="hi"></div>
   <p class="sp-sub">ئەمە ژوورەکەی ئێمەیە، تەنیا بۆ تۆ 💌</p>
-  <button class="door" id="door" aria-label="بچۆرە ژوورەوە">
-    <svg viewBox="0 0 32 29.6" aria-hidden="true">
-      <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ab8"/><stop offset="1" stop-color="#d4245f"/></linearGradient></defs>
-      <path fill="url(#hg)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
-    </svg>
+  <button class="door" id="door" aria-label="مۆرەکە بشکێنە بۆ ئەوەی بچیتە ژوورەوە">
+    <div class="mail"><i class="bk"></i><i class="ml"></i><i class="fr"></i><i class="fp"></i><b class="sl">💗</b></div>
   </button>
-  <div class="sp-hint">دڵەکە بپەستێوە بۆ ئەوەی بچیتە ژوورەوە</div>
+  <div class="sp-hint">مۆری نامەکە بشکێنە بۆ ئەوەی بیکەیتەوە 💌</div>
+</section>
+
+<section id="gifts">
+  <button id="gift-skip">تێپەڕە</button>
+  <h2>ئەوەی تۆ پێت بەخشیم 🎁</h2>
+  <div id="gl2"></div>
+  <button id="gift-go">بچۆ ناو ئەپەکە 💗</button>
 </section>
 
 <!-- ======= HUB ======= -->
@@ -100,6 +124,7 @@
   <div class="hi2" id="hi2"></div>
   <h1>ئەلبومی ئێمە 🎞️</h1>
   <p class="sub" id="sub"></p>
+  <p class="gl" id="gl"></p>
   <div class="newline" id="newline" hidden></div>
   <div id="hero"></div>
   <div class="grid" id="grid"></div>
@@ -135,7 +160,10 @@
     {id: 'gallery',    file: 'gallery.html',    emoji: '🎨', title: 'گەنجینەی دروستکراوەکان', desc: 'ڕەسم، وێنە و ڤیدیۆکانی ئێمە',          date: '2026-11-20', color: 'gold'},
     {id: 'game',       file: 'game.html',       emoji: '🌌', title: 'ئاسمانی دڵەکان',        desc: 'یاری بکە و هەستەکانم بدۆزەرەوە',        date: '2026-11-23', color: 'rose'},
     {id: 'hug',        file: 'hug.html',        emoji: '🫂', title: 'باوەشی بێ کۆتایی',      desc: 'باوەش، ماچ و بلیتی ڕۆمانسی',            date: '2026-11-28', color: 'wine'},
-    {id: 'contract',   file: 'contract.html',   emoji: '📜', title: 'پەیمانی ئێمە',          desc: 'شتە خۆشەکان، ماڵەوە و ئیمزا',            date: '2026-11-29', color: 'gold'}
+    {id: 'contract',   file: 'contract.html',   emoji: '📜', title: 'پەیمانی ئێمە',          desc: 'شتە خۆشەکان، ماڵەوە و ئیمزا',            date: '2026-11-29', color: 'gold'},
+    {id: 'sky',        file: 'sky.html',        emoji: '⭐', title: 'ئاسمانی سوپاس',         desc: 'ئەستێرەکان بگیرسێنە و نامەکان بکەرەوە',  date: '2026-12-02', color: 'night'},
+    {id: 'surprise',   file: 'surprise.html',   emoji: '🎁', title: 'سندوقی سوپرایزەکان',    desc: 'دەنگ و وێنەی تایبەت',                    date: '2026-12-03', color: 'plum'},
+    {id: 'letter',     file: 'letter.html',     emoji: '🕯️', title: 'ئەگەر دڵت ویست',       desc: 'بەشێکی ئارەزوومەندانە و ئارام',          date: '2026-12-04', color: 'emerald'}
   ];
   /* ========================================================= */
 
@@ -202,10 +230,40 @@
   render();
 
   /* ---------- door ---------- */
-  $('door').addEventListener('click', () => {
-    $('splash').classList.add('gone');
+  /* ✍️ ئەوەی تۆ پێت بەخشیم: لێرە دەتوانیت بیگۆڕیت */
+  const GIFTS = [
+    '🧠 لەگەڵ تۆ، مێشکم بەهێزتر بووە و تەرکیزم زیاتر بووە. هەست دەکەم هەموو شتێک ڕوونترە',
+    '😴 خەوم خۆشتر بووە. بە بیرکردنەوە لە تۆ بە ئارامی دەخەوم 🌙',
+    '😊 دڵم خۆشتر بووە، و بێ هۆکار زەردەخەنە دێتە سەر لێوم 💗',
+    '💪 هێزێکی نوێت پێ بەخشیم. هەست دەکەم دەتوانم هەر شتێک بکەم',
+    '🌅 ڕۆژەکانم جوانتر دەست پێ دەکەن، چونکە دەزانم تۆ هەیت',
+    '🕊️ فێری ئارامی بووم، و ئەمە دیاریی تۆیە'
+  ];
+  const GIFT_END = 'سوپاس بۆ ئەو هەموو شتانە، و بۆ ئەو شتانەی هێشتا نەمزانیوە کە پێت بەخشیوم 💗';
+  function fadeText(el, t){ el.style.opacity = 0; setTimeout(() => { el.textContent = t; el.style.opacity = 1; }, 600); }
+  let gi = 0, gt;
+  function giftStep(){
+    const el = $('gl2');
+    if (gi < GIFTS.length){ fadeText(el, GIFTS[gi++]); gt = setTimeout(giftStep, 4200); }
+    else { fadeText(el, GIFT_END); $('gift-go').style.display = 'inline-block'; }
+  }
+  function enterHub(){
+    clearTimeout(gt); $('gifts').classList.remove('show');
     $('hub').classList.add('show');
+    let li = 0; const gl = $('gl'); gl.textContent = GIFTS[0];
+    setInterval(() => { li = (li + 1) % GIFTS.length; fadeText(gl, GIFTS[li]); }, 6000);
+  }
+  let opened = false;
+  $('door').addEventListener('click', () => {
+    if (opened) return; opened = true; $('door').classList.add('open');
+    if (navigator.vibrate) try { navigator.vibrate([40, 50, 90]); } catch (e) {}
+    setTimeout(() => {
+      $('splash').classList.add('gone');
+      $('gifts').classList.add('show'); setTimeout(giftStep, 900);
+    }, 1500);
   });
+  $('gift-go').addEventListener('click', enterHub);
+  $('gift-skip').addEventListener('click', enterHub);
 
   /* ---------- viewer ---------- */
   function openItem(id, push){
