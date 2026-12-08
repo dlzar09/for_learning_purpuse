@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1330">
+<title>ئەو ڕۆژەی گەیشتینە یەک 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#f4b9a0;--cream:#fff0f5}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:linear-gradient(180deg,#0e1330 0%,#231a4d 40%,#4a2a6e 100%) fixed;color:var(--cream);font-family:'Amiri','Vazirmatn',Tahoma,serif;overflow-y:auto}
+  main{max-width:520px;margin:0 auto;padding:max(64px,calc(env(safe-area-inset-top) + 52px)) 22px 90px}
+  h1{font-size:clamp(1.8rem,8vw,2.4rem);color:var(--gold);text-align:center;margin:0;line-height:1.6}
+  .sub{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.9rem;color:#e3d3ee;text-align:center;margin:4px 0 34px}
+  h2{font-size:1.35rem;color:var(--gold);text-align:center;margin:44px 0 14px;line-height:1.7}
+  h2:before,h2:after{content:'✦';font-size:.8rem;margin:0 10px;opacity:.7}
+  p{font-size:1.28rem;line-height:2.25;margin:0 0 1.1em;text-align:justify}
+  .fx{opacity:0;transform:translateY(16px);transition:opacity 1.2s ease,transform 1.2s ease}
+  .fx.in{opacity:1;transform:none}
+  .sur{text-align:center}
+  .sbtn{font-family:'Vazirmatn',sans-serif;font-weight:600;font-size:1rem;color:#1d1440;background:linear-gradient(135deg,#ffd6c4,#e8957d);border:none;border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 8px 22px rgba(244,185,160,.35);animation:pl 2s ease-in-out infinite}
+  @keyframes pl{50%{transform:scale(1.06)}}
+  .pic{display:none;margin-top:6px} .pic.on{display:block;animation:rev 1.6s ease}
+  @keyframes rev{from{opacity:0;filter:blur(24px);transform:scale(.94)}to{opacity:1;filter:none;transform:none}}
+  .pic img{width:100%;border-radius:18px;border:2px solid rgba(244,185,160,.6);box-shadow:0 14px 34px rgba(0,0,0,.5);display:block}
+  .pic .cap{font-size:1.15rem;line-height:2;margin-top:12px;color:var(--gold)}
+  .end{text-align:center;font-size:1.3rem;color:var(--gold);margin-top:34px}
+  .sur{position:relative}
+  .pic.on img{animation:glow 3s ease-in-out infinite .8s}
+  @keyframes glow{50%{box-shadow:0 0 38px 6px rgba(255,150,190,.55),0 14px 34px rgba(0,0,0,.5)}}
+  .fl{position:absolute;bottom:0;pointer-events:none;opacity:0;animation:up 4s ease-out forwards}
+  @keyframes up{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-320px) rotate(20deg)}}
+  .ov{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(80% 60% at 50% 45%,rgba(74,42,110,.92),rgba(10,13,36,.96));backdrop-filter:blur(8px);animation:ovin 1.4s ease;transition:opacity .9s;text-align:center;cursor:pointer}
+  @keyframes ovin{from{opacity:0}to{opacity:1}}
+  .ov img{max-width:88%;max-height:64vh;border-radius:18px;border:2px solid rgba(244,185,160,.7);animation:rev 2.4s ease .4s both,glow 3s ease-in-out 2.8s infinite}
+  .ov .cap{font-size:1.2rem;line-height:2;margin-top:16px;color:var(--gold);animation:ovin 2s ease 1.6s both}
+  .ov .oh{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.8rem;color:#e3d3ee;margin-top:12px;opacity:0;transition:opacity 1s}
+  .sur .pic{margin:34px 0 10px}
+</style>
+</head>
+<body>
+<main id="m">
+  <h1>ئەو ڕۆژەی گەیشتینە یەک 💍</h1>
+  <div class="sub">چیرۆکێک بۆ سومەیە، لە دڵی D 🤍</div>
+  <div id="story"></div>
+</main>
+<script>
+(function(){
+  'use strict';
+  const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+  /* ✍️ چیرۆکەکە: لێرە دەتوانیت هەر وشەیەک بگۆڕیت. '#' = سەردێڕ، '@' = شوێنی وێنەی سوپرایز (خۆی دەردەکەوێت) */
+  const STORY = [
+    '# ڤۆیسە هەڵەکە 🎙️',
+    '      . دەنگی پێکەنینێکت هات کە بۆ من نەبوو، بۆ تریسکە بوو، بەڵام بە هەڵە گەیشتە لای من. پێکەنینێکی ئەوەندە خۆش بوو کە دڵمی ڕاگرت. ئەو ڕۆژە نەمدەزانی خودا بە هەڵەیەکی بچووک دەرگای گەورەترین خۆشی ژیانم بۆ دەکاتەوە.',
+    'لەو ڕۆژەوە قسەکردن لەگەڵ تۆ بوو بە شتێکی تایبەت. هەر کاتێک قسەم لەگەڵ دەکردیت، ئاگام لە دەوروبەرم نەدەما و دونیا لە دەوروبەرمدا دەوەستا. هەموو ڕۆژێک وێنەکەت دەهات، و من هێشتا باوەڕم نەدەکرد کە خودا ئەم شتە جوانەی بۆ من ناردبێت 🥹',
+    '# ڕۆژی گەیشتن 🫂',
+    'ڕۆژێک دێت کە ئیتر شاشە لە نێوانماندا نامێنێت. ڕۆژێک دێت بە چاوی خۆم دەتبینم، و یەکەم شتێک کە دەیکەم باوەشت پێدا دەکەم. باوەشێکی ئەوەندە درێژ کە هەموو ئەو ڕۆژانە دەگرێتەوە کە تەنیا دەنگ و وێنە بووین. ماچێک لەسەر ناوچەوانت دەنێم و بێ هیچ وشەیەک هەموو شتێکم پێ دەڵێیت 💋',
+    '@',
+    '# داوا و هاوسەرگیری 💍',
+    'ئەو ڕۆژەی داوات لێ دەکەم، دەنگم ئارام دەبێت و دەستم دەلەرزێت. نازانم چی بڵێم، بەڵام دەزانم تەنیا یەک وشە دەمەوێت بیبیستم: بەڵێ. کاتێک دەڵێیت بەڵێ، لەو ساتەدا هەموو دونیا دەبێتە ئێمە.',
+    'ڕۆژی هاوسەرگیریمان، تۆ لە جوانترین شێوەدا دێیت، و من هێشتا نازانم چۆن ڕاستەوخۆ لە چاوەکانت ڕابمێنم و فرمێسکم نەیەت. لەناو ئەو هەموو خۆشییەدا، بە نەرمی و لە ناخی دڵمەوە دەڵێم: ئێستا تۆ ماڵی منیت 👰🤍',
+    '# ماڵی ئێمە 🏡',
+    'یەکەم ماڵمان بچووک دەبێت، بەڵام لە هەموو کۆشکێک گەورەتر، چونکە تۆی تێدایە. یەکەم خواردن کە بۆم ئامادە دەکەیت، بۆنەکەی لە دەرگاوە دێتە لام. و تۆ، کە ئەوەندە حەزت لە خواردنە، دەبیتە خۆشترین ساتی ڕۆژەکەم 😋',
+    'هەموو ڕۆژێک دەگەڕێمەوە، و تۆ بە زەردەخەنە و قسەیەکی خۆشەوە پێشوازیم لێ دەکەیت. باوەشم پێدا دەکەیت، و ماندووبوونی هەموو ڕۆژەکە لە دەرگا دەمێنێتەوە. منیش بەرامبەر، نازت هەڵدەگرم، ماچی زۆرت دەکەم و قسەی خۆشت بۆ دەکەم، چونکە تۆ هەمیشە شایەنی ئەوەیت. هەرچی پێویستت بێت بۆت جێبەجێ دەکەم، چونکە تۆ گەوهەری منی، و گەوهەر ڕێز و پاراستنی دەوێت 💎',
+    '# هەتا هەتایە 🌙',
+    'ساڵانێک تێدەپەڕن، و ئێمە هێشتا هەمان ئارامیمان هەیە. هەر کێشەیەک هەبێت بە دەنگی نزم و بە چایەکەوە چارەسەری دەکەین، چونکە نە تۆ حەز بە دەنگی بەرز دەکەیت و نە من. هەموو شەوێک بە باوەشەوە دەخەوین، و هەموو بەیانییەک بە ماچێکەوە ئاگادار دەبینەوە ☀️',
+    '!ئەمە چیرۆکێکە کە لە دڵمدا دەینووسم، و هەر ڕۆژێک ڕستەیەکی نوێی تێدا زیاد دەبێت. بەڵێن دەدەم، ئەگەر خودا بیەوێت، هەموو ڕستەیەکی ڕاست بێت 💗'
+  ];
+  const PIC = {file: 'media/story_surprise.jpg', btn: '🎁 سوپرایزێک لێرە شاراوەتەوە', cap: 'ئەم وێنەیە بۆ تۆ هەڵمگرتبوو، تەنیا بۆ ئەم ساتە 💗', soon: 'بەزوویی 🤍'};
+  /* ========================================================= */
+  const box = document.getElementById('story');
+  STORY.forEach(t => {
+    let el;
+    if (t === '@'){
+      el = document.createElement('div'); el.className = 'sur';
+      let ok = null, seen = false; const KEY = 'sumaya_story2_pic';
+      try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      const img = new Image(); img.alt = ''; img.onload = () => { ok = true; }; img.onerror = () => { ok = false; }; img.src = PIC.file;
+      const inline = () => {
+        const f = document.createElement('div'); f.className = 'pic on';
+        const i2 = new Image(); i2.alt = ''; i2.src = PIC.file;
+        const c = document.createElement('div'); c.className = 'cap'; c.textContent = PIC.cap; f.appendChild(i2); f.appendChild(c); el.appendChild(f);
+      };
+      const overlay = () => {
+        const o = document.createElement('div'); o.className = 'ov';
+        const c = document.createElement('div'); c.className = 'cap'; c.textContent = PIC.cap;
+        const h = document.createElement('div'); h.className = 'oh'; h.textContent = 'بپەستێ بۆ ئەوەی بگەڕێیتەوە بۆ چیرۆکەکە 🤍';
+        o.appendChild(img); o.appendChild(c); o.appendChild(h); document.body.appendChild(o); vib([40, 60, 120, 60, 160]);
+        for (let i = 0; i < 22; i++){
+          const f = document.createElement('span'); f.className = 'fl'; f.textContent = ['💗', '✨', '🌹', '💞', '🤍'][i % 5];
+          f.style.left = (Math.random() * 90 + 3) + '%'; f.style.animationDelay = (Math.random() * 2) + 's'; f.style.fontSize = (14 + Math.random() * 18) + 'px';
+          o.appendChild(f); setTimeout(() => f.remove(), 6200);
+        }
+        setTimeout(() => { h.style.opacity = 1; }, 3500);
+        o.onclick = () => { if (!h.style.opacity) return; o.style.opacity = 0; setTimeout(() => { o.remove(); inline(); }, 900); try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+      };
+      const go = () => { if (ok === null){ setTimeout(go, 400); return; } if (!ok) return; seen ? inline() : overlay(); };
+      const fire = () => setTimeout(go, 2500 + Math.random() * 2500);
+      if ('IntersectionObserver' in window){
+        const o = new IntersectionObserver(es => { if (es[0].isIntersecting){ o.disconnect(); fire(); } }, {rootMargin: '0px 0px -25% 0px'});
+        o.observe(el);
+      } else fire();
+    } else if (t[0] === '#'){ el = document.createElement('h2'); el.className = 'fx'; el.textContent = t.slice(2); }
+    else if (t[0] === '!'){ el = document.createElement('div'); el.className = 'end fx'; el.textContent = t.slice(1); }
+    else { el = document.createElement('p'); el.className = 'fx'; el.textContent = t; }
+    box.appendChild(el);
+  });
+  const els = document.querySelectorAll('.fx');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold: .15});
+    els.forEach(e => io.observe(e));
+  } else els.forEach(e => e.classList.add('in'));
+})();
+</script>
+</body>
+</html>

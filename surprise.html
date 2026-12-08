@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a0a1e">
+<meta name="theme-color" content="#0e1330">
 <title>سندوقی سوپرایزەکان 🎁</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-  :root{--gold:#f6c870;--cream:#fff1dc}
+  :root{--gold:#f4b9a0;--cream:#fff0f5}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
-  body{background:linear-gradient(165deg,#2a0a1e 0%,#4d1030 55%,#7a1b45 100%) fixed;color:var(--cream);font-family:'Amiri','Vazirmatn',Tahoma,serif;line-height:1.9;overflow-y:auto;user-select:none;-webkit-user-select:none}
+  body{background:linear-gradient(165deg,#0e1330 0%,#231a4d 55%,#4a2a6e 100%) fixed;color:var(--cream);font-family:'Amiri','Vazirmatn',Tahoma,serif;line-height:1.9;overflow-y:auto;user-select:none;-webkit-user-select:none}
   main{max-width:460px;margin:0 auto;padding:max(56px,calc(env(safe-area-inset-top) + 44px)) 16px 50px;text-align:center}
   h1{font-size:clamp(1.6rem,7vw,2.1rem);color:var(--gold);margin:0;line-height:1.6}
-  .hint{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.88rem;color:#f3d9c8;margin:2px 0 16px}
-  .box{border-radius:20px;border:1px solid rgba(246,200,112,.5);background:linear-gradient(135deg,#7a1b45,#c0386a);margin-bottom:14px;overflow:hidden}
+  .hint{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.88rem;color:#e3d3ee;margin:2px 0 16px}
+  .box{border-radius:20px;border:1px solid rgba(244,185,160,.5);background:linear-gradient(135deg,#4a2a6e,#d4558f);margin-bottom:14px;overflow:hidden}
   .top{padding:16px;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:right}
   .top .e{font-size:2.2rem;transition:transform .4s} .box.on .top .e{transform:rotate(-12deg) scale(1.2)}
   .top h3{margin:0;font-size:1.15rem;line-height:1.7}
   .in{display:none;padding:4px 16px 18px} .box.on .in{display:block;animation:fade .7s}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .cap{font-size:1.1rem;line-height:2;margin-top:8px}
-  .play{width:70px;height:70px;border-radius:50%;border:none;font-size:1.8rem;cursor:pointer;color:#3a1220;background:linear-gradient(135deg,#ffe2a1,#f1b255);box-shadow:0 6px 18px rgba(0,0,0,.35)}
-  .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.2);margin:14px 6px 4px;overflow:hidden} .bar b{display:block;height:100%;width:0;background:#ffe2a1}
-  .ph{position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#3a1220;touch-action:none}
+  .play{width:70px;height:70px;border-radius:50%;border:none;font-size:1.8rem;cursor:pointer;color:#1d1440;background:linear-gradient(135deg,#ffd6c4,#e8957d);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.2);margin:14px 6px 4px;overflow:hidden} .bar b{display:block;height:100%;width:0;background:#ffd6c4}
+  .ph{position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#1d1440;touch-action:none}
   .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(26px);transition:filter .2s}
   .ph .m{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Vazirmatn',sans-serif;font-size:.9rem;pointer-events:none;text-shadow:0 1px 6px #000}
   .soon{font-size:1.15rem;padding:10px 0}
@@ -41,12 +41,12 @@
   const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
   /* ✍️ فایل و ڕستەکان: ناوی فایلەکان لێرە بگۆڕە و لە فۆڵدەری media/ دایانبنێ */
   const VOICES = [
-    {title: 'کاتێک پێویستت بە دەنگم بوو 🎙️', file: 'media/voice 1.m4a', text: 'ئەمە دەنگی منە... تەنیا بۆ تۆ 🎙️'},
-    // {title: 'بۆ شەوانی ئارام 🌙', file: 'media/voice1.m4a', text: 'شەوێکی ئارامت هەبێت گیانم 💗'}
+    {title: 'کاتێک پێویستت بە دەنگم بوو 🎙️', file: 'media/voice1.m4a', text: 'ئەمە دەنگی منە... تەنیا بۆ تۆ 🎙️'},
+    {title: 'بۆ شەوانی ئارام 🌙', file: 'media/voice2.m4a', text: 'شەوێکی ئارامت هەبێت گیانم 💗'}
   ];
   const PHOTOS = [
-    {title: 'وێنەیەک کە هەتا ئێستا نەتبینیوە 📸', file: 'media/photo 1.jpg', text: 'یەکەم دەربڕینی خۆشەویستیم بۆت💗'},
-    // {title: 'وێنەیەکی تر، بۆ تۆ 💞', file: 'media/photo 1.jpg', text: 'یەکەم دەربڕینی خۆشەویستیم بۆت💗'}
+    {title: 'وێنەیەک کە هەتا ئێستا نەتبینیوە 📸', file: 'media/photo1.jpg', text: 'ئەم وێنەیەت هەتا ئێستا نەبینیوە. بۆ تۆ هەڵمگرتبوو 📸'},
+    {title: 'وێنەیەکی تر، بۆ تۆ 💞', file: 'media/photo2.jpg', text: 'هەر کاتێک ئەمە ببینیت، بزانە بیرت دەکەم 💗'}
   ];
   const SOON = 'بەزوویی 🤍';
   /* ========================================================= */
