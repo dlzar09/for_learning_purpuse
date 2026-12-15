@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf5f2">
+<title>ماڵی داهاتووی ئێمە 🏡</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{overflow-y:auto}
+  main{max-width:480px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 18px 60px;text-align:center}
+  .bar{height:6px;border-radius:9px;background:var(--line);margin:6px 0 18px;overflow:hidden} .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose2),var(--gold));transition:width .8s}
+  h1{font-size:1.5rem;margin:0;line-height:1.6} h2{font-size:1.15rem;margin:14px 0 4px;line-height:1.7}
+  .sub{font-size:.85rem;color:var(--soft);margin:0 0 10px}
+  #house{width:100%;max-width:340px;margin:0 auto;display:block}
+  .say{min-height:4.6em;font-size:1.25rem;line-height:2.05;margin:8px 4px 10px;transition:opacity .5s}
+  .opts{display:grid;gap:10px;margin:8px 0 14px}
+  .o{font:600 .98rem 'Vazirmatn',sans-serif;color:var(--ink);padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:right;transition:.2s}
+  .o:active{transform:scale(.97)} .o.on{border-color:var(--rose);background:rgba(212,85,143,.14)}
+  .st{display:none} .st.act{display:block;animation:up .6s ease}
+  .wishes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .w{font:400 .9rem 'Vazirmatn',sans-serif;color:var(--ink);padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+  .w.on{border-color:var(--rose);background:rgba(212,85,143,.16);font-weight:600}
+  textarea{width:100%;margin:14px 0 4px;min-height:70px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 .95rem 'Vazirmatn',sans-serif;padding:12px;resize:none;direction:rtl}
+  #final{padding:22px 18px;margin-top:10px;text-align:right}
+  #final h3{text-align:center;font-size:1.3rem;margin:0 0 10px;color:var(--rose)}
+  #final li{font-size:1.05rem;line-height:2;margin-bottom:2px} #final ul{padding:0 18px;margin:6px 0}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  #tip{font-size:.8rem;color:var(--soft);margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><b id="pb"></b></div>
+  <h1>ماڵی داهاتووی ئێمە 🏡</h1>
+  <p class="sub" id="sub"></p>
+  <svg id="house" viewBox="0 0 300 210" aria-hidden="true">
+    <ellipse cx="150" cy="188" rx="140" ry="16" fill="#9bd6a4" opacity=".55"/>
+    <rect id="wall" x="60" y="84" width="180" height="100" rx="6" fill="#f3c9d6" style="transition:fill .8s"/>
+    <polygon points="50,88 150,24 250,88" fill="#c9566f"/><rect x="198" y="34" width="16" height="34" fill="#a64560"/>
+    <rect x="132" y="130" width="36" height="54" rx="18" fill="#8a4b5e"/><circle cx="160" cy="160" r="2.5" fill="#ffd9a0"/>
+    <rect id="win" x="82" y="108" width="34" height="34" rx="5" fill="#cfe6f5" stroke="#8a4b5e" stroke-width="3" style="transition:fill .8s"/>
+    <rect x="184" y="108" width="34" height="34" rx="5" fill="#ffe7a8" stroke="#8a4b5e" stroke-width="3"/>
+    <text id="gd" x="150" y="204" text-anchor="middle" font-size="22"></text>
+    <text id="sit" x="150" y="122" text-anchor="middle" font-size="18"></text>
+    <text id="smk" x="206" y="24" font-size="16" opacity="0">☁️</text>
+  </svg>
+
+  <section class="st act" id="s1">
+    <h2 id="q1">...</h2><p class="sub" id="c1"></p>
+    <div class="say serif" id="say"></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="st" id="s2">
+    <h2 id="q2">...</h2><p class="sub" id="c2"></p>
+    <div class="say serif" id="say2"></div>
+    <div class="opts" id="opts2"></div>
+  </section>
+
+  <section class="st" id="s3">
+    <h2>٣ ئاوات هەڵبژێرە، یان خۆت بینووسە 📝</h2><p class="sub" id="wc"></p>
+    <div class="wishes" id="wl"></div>
+    <textarea id="own" placeholder="ئاواتێکی تایبەتی خۆت... (ئارەزوومەندانە)"></textarea>
+    <button class="btn" id="done">کارتەکەم دروست بکە 💗</button>
+  </section>
+
+  <section class="st" id="s4">
+    <div class="card" id="final"></div>
+    <div class="row"><button class="btn" id="share">ناردن بۆ D 💌</button><button class="btn ghost" id="redo">دووبارە</button></div>
+    <p id="tip"></p>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const toKu = v => String(v).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+  /* ✍️ هەموو ڕستە و هەڵبژاردنەکان لێرەن، دەتوانیت بیانگۆڕیت */
+  const INTRO = 'ماڵی داهاتوومان خۆت دروست بکە، هەنگاو بە هەنگاو. هیچ هەڵبژاردنێک هەڵە نییە 🤍';
+  const HOUSE = [
+    {q: '🎨 ڕەنگی دیوارەکان چۆن بێت؟', c: 'wall', o: [
+      ['پەمەیی نەرم 🌸', '#f3c9d6', 'ڕەنگی نەرم، وەک ئەو دەمەی شەرم گۆناکانت دەکات بە گوڵ 🌸'],
+      ['کرێمی گەرم 🤍', '#f6e7cf', 'ڕەنگێکی گەرم، وەک ئەو باوەشەی کە هەموو ڕۆژێک چاوەڕێمە 🤍'],
+      ['ئاسمانی ئارام 🩵', '#cfe3f3', 'ڕەنگی ئاسمان، چونکە لەگەڵ تۆ هەموو شتێک ئارامە 🩵']]},
+    {q: '🌷 باخچەکەمان چی تێدا بێت؟', c: 'garden', o: [
+      ['گوڵی زۆر 🌷', '🌷🌹🌷🌹🌷', 'هەر بەیانییەک گوڵێکت بۆ دەبڕم، و تۆ بە زەردەخەنە وەریدەگریت 🌷'],
+      ['دار و سێبەر 🌳', '🌳🌿🌳🌿🌳', 'لەژێر دارەکەدا لەتەنیشت یەک دادەنیشین و چا دەخۆینەوە 🌳'],
+      ['سەوزە و میوە 🍅', '🍅🥕🍓🥕🍅', 'خۆمان خواردنەکەمان دەچێنین، چونکە تۆ حەزت لە خواردنە 🍓']]},
+    {q: '🍽️ چێشتخانەکەمان چۆن بێت؟', c: 'kitchen', o: [
+      ['ئاگردانی گەورە 🔥', '🔥', 'ئاگردانێکی گەورە بۆ ئەوەی هەموو خواردنە تایبەتەکانت لەوێ ئامادە بکرێن 🔥'],
+      ['مێزی بچووکی دووکەسی 🕯️', '🕯️', 'مێزێکی بچووک بۆ دوو کەس، و مۆمێک لەنێوانماندا 🕯️'],
+      ['ئاشپەزی بەیەکەوە 👩‍🍳', '👩‍🍳', 'پێکەوە خواردن دروست دەکەین و هەر کاتێک شتێک بسووتێت، پێدەکەنین 😄']]},
+    {q: '🛋️ شوێنی دانیشتنمان چی بێت؟', c: 'sit', o: [
+      ['ئەیوانێک بۆ شەوانی هێمن 🌙', '🌙', 'ئەیوانێک بۆ ئەوەی شەوان سەرت لەسەر شانم دابنێیت 🌙'],
+      ['قەنەفەی گەورە و بەتانی 🧣', '🧣', 'قەنەفەیەکی گەورە و بەتانییەک، چونکە هەمیشە لە باوەشی تۆدا گەرمم 🧣'],
+      ['پەنجەرەیەک بۆ باران 🌧️', '🌧️', 'پەنجەرەیەک بۆ دەنگی باران، و باوەشێک کە هەموو شتێک لەبیر دەبات 🌧️']]}
+  ];
+  const DAY = [
+    {q: '☀️ بەیانییەکەمان چۆن دەست پێ بکات؟', o: [
+      ['بە چایەکی گەرمەوە ☕', 'بە ماچێک لەسەر ناوچەوانت خەبەرت دەکەمەوە و چایەکی گەرمت بۆ دەهێنم ☕'],
+      ['بە هەڵمی نانی تازەوە 🥐', 'بۆنی نانی تازە ماڵەکە دەگرێتەوە، و من سەرەتا ماچێک و پاشان بەیانی باش 🥐']]},
+    {q: '🍽️ نیوەڕۆ چی بکەین؟', o: [
+      ['خواردنێکی تایبەت 😋', 'خواردنێکی تایبەت ئامادە دەکەیت، و من بە جددییەتەوە دەڵێم: خۆشترین خواردنی دونیایە 😋'],
+      ['پیاسەیەک پێکەوە 🚶', 'دەستت دەگرم و بێ ئامانج دەڕۆین، چونکە ڕێگا لەگەڵ تۆ هەمیشە جوانە 🚶']]},
+    {q: '🚪 کاتێک لە ئیش دەگەڕێمەوە؟', o: [
+      ['باوەشێکی درێژ 🫂', 'لە دەرگا دەدەم و تۆ بە باوەشێکی درێژ پێشوازیم لێ دەکەیت، و ماندووبوونەکەم لە دەرگا دەمێنێتەوە 🫂'],
+      ['ماچێکی هێمن 💋', 'ماچێکی هێمنت دەدەمێ، و بە قسەیەکی خۆشەوە دەڵێیت: بەخێربێیتەوە گیانم 💋']]},
+    {q: '🌙 شەو چی بکەین؟', o: [
+      ['فیلمێک و بەتانییەک 🎬', 'فیلمێک دادەنێین و هیچی لێ نابینین، چونکە سەرم لەسەر شانتە 🎬'],
+      ['قسە و پێکەنین هەتا درەنگ 🌌', 'هەتا درەنگ قسە دەکەین و پێدەکەنین، وەک ئەو ڤۆیسە هەڵەیە، و دواتر بە باوەشەوە دەخەوین 🌌']]}
+  ];
+  const WISHES = ['ماڵێکی بچووک بە باخچەوە 🌷', 'سەفەرێکی پێکەوە 🧳', 'ئاشپەزی پێکەوە 🍳', 'ڕۆژێکی بێ ئیش و پێکەنینی زۆر 😄', 'هەموو شەوێک بە باوەشەوە خەوتن 🫂', 'یادی ڕۆژی گەیشتنمان هەموو ساڵێک 💍', 'ژوورێک بۆ یادگارییەکانمان 📷', 'چایەکی بەیانی بەیەکەوە ☕'];
+  const END = 'ئەمە داهاتووی ئێمەیە، و من بەڵێن دەدەم ئەگەر خودا بیەوێت، هەموو ڕستەیەکی ڕاست بێت 💗';
+  /* ========================================================= */
+  const KEY = 'sumaya_future_v1';
+  let S = {st: 1, i: 0, h: [], d: [], j: 0, w: [], own: ''};
+  try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const total = HOUSE.length + DAY.length + 2;
+  const save = () => {
+    const done = S.st === 4 ? total : (S.st === 1 ? S.h.length : S.st === 2 ? HOUSE.length + S.d.length : HOUSE.length + DAY.length);
+    S.pct = Math.round(done / total * 100); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} $('pb').style.width = S.pct + '%';
+  };
+  $('sub').textContent = INTRO;
+  const draw = () => {
+    HOUSE.forEach((st, i) => { const c = S.h[i]; if (c === undefined) return; const o = st.o[c];
+      if (st.c === 'wall') $('wall').setAttribute('fill', o[1]);
+      if (st.c === 'garden') $('gd').textContent = o[1];
+      if (st.c === 'sit') $('sit').textContent = o[1];
+      if (st.c === 'kitchen'){ $('smk').setAttribute('opacity', 1); $('win').setAttribute('fill', '#ffe7a8'); } });
+  };
+  function show(n){ S.st = n; document.querySelectorAll('.st').forEach((e, i) => e.classList.toggle('act', i === n - 1)); save(); scrollTo(0, 0); }
+  function fade(el, t){ el.style.opacity = 0; setTimeout(() => { el.textContent = t; el.style.opacity = 1; }, 350); }
+  function options(box, list, cur, pick){
+    box.innerHTML = '';
+    list.forEach((o, k) => { const b = document.createElement('button'); b.className = 'o'; b.textContent = o[0]; b.onclick = () => { vib(25); pick(k); }; box.appendChild(b); });
+  }
+  function step1(){
+    const i = S.h.length; if (i >= HOUSE.length){ draw(); S.i = 0; step2(); show(2); return; }
+    $('q1').textContent = HOUSE[i].q; $('c1').textContent = toKu(i + 1) + ' / ' + toKu(HOUSE.length); $('say').textContent = i ? $('say').textContent : '';
+    options($('opts'), HOUSE[i].o, null, k => { S.h.push(k); draw(); fade($('say'), HOUSE[i].o[k][2]); save(); $('opts').innerHTML = ''; setTimeout(step1, 2600); });
+  }
+  function step2(){
+    const i = S.d.length; if (i >= DAY.length){ buildWishes(); show(3); return; }
+    $('q2').textContent = DAY[i].q; $('c2').textContent = toKu(i + 1) + ' / ' + toKu(DAY.length); $('say2').textContent = '';
+    options($('opts2'), DAY[i].o, null, k => { S.d.push(k); fade($('say2'), DAY[i].o[k][1]); save(); $('opts2').innerHTML = ''; setTimeout(step2, 3000); });
+  }
+  function buildWishes(){
+    const box = $('wl'); box.innerHTML = '';
+    const upd = () => { $('wc').textContent = toKu(S.w.length) + ' / ٣ هەڵبژێردراو'; };
+    WISHES.forEach((t, k) => { const b = document.createElement('button'); b.className = 'w' + (S.w.includes(k) ? ' on' : ''); b.textContent = t;
+      b.onclick = () => { const x = S.w.indexOf(k); if (x >= 0) S.w.splice(x, 1); else if (S.w.length < 3) S.w.push(k); else return; b.classList.toggle('on'); vib(20); upd(); }; box.appendChild(b); });
+    $('own').value = S.own || ''; upd();
+  }
+  $('done').onclick = () => { S.own = $('own').value.trim(); final(); show(4); vib([60, 40, 120]); };
+  function final(){
+    const li = a => a.map(x => '<li>' + x + '</li>').join('');
+    const home = HOUSE.map((st, i) => st.o[S.h[i]][0]);
+    const day = DAY.map((st, i) => st.o[S.d[i]][0]);
+    const wish = S.w.map(k => WISHES[k]).concat(S.own ? [S.own + ' ✨'] : []);
+    $('final').innerHTML = '<h3>داهاتووی ئێمە 💍</h3><b>🏡 ماڵەکەمان</b><ul>' + li(home) + '</ul><b>🌅 ڕۆژەکەمان</b><ul>' + li(day) + '</ul><b>📝 ئاواتەکانمان</b><ul>' + li(wish) + '</ul><p class="serif" style="text-align:center;font-size:1.15rem;margin:10px 0 0">' + END + '</p>';
+    S.text = 'داهاتووی ئێمە 💍\n\n🏡 ' + home.join(' · ') + '\n🌅 ' + day.join(' · ') + '\n📝 ' + wish.join(' · ');
+    save();
+  }
+  $('share').onclick = () => {
+    const t = S.text || '';
+    if (navigator.share) navigator.share({text: t}).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { $('tip').textContent = 'کۆپی کرا ✅ بیخە ناو واتساپ'; }).catch(() => { $('tip').textContent = t; });
+    else $('tip').textContent = t;
+  };
+  $('redo').onclick = () => { S = {st: 1, i: 0, h: [], d: [], j: 0, w: [], own: ''}; $('gd').textContent = ''; $('sit').textContent = ''; $('smk').setAttribute('opacity', 0); $('wall').setAttribute('fill', '#f3c9d6'); $('win').setAttribute('fill', '#cfe6f5'); $('say').textContent = ''; show(1); step1(); };
+  /* دەستپێک: ئەگەر پێشتر تەواو کرابوو، کارتەکە پیشان بدە */
+  save();
+  if (S.st === 4 && S.w.length){ draw(); final(); show(4); }
+  else if (S.st === 3){ draw(); buildWishes(); show(3); }
+  else if (S.st === 2){ draw(); step2(); show(2); }
+  else { draw(); step1(); show(1); }
+})();
+</script>
+</body>
+</html>

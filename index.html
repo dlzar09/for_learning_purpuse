@@ -3,235 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1330">
-<title>ئەلبومی ئێمە 💗</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#fbf5f2">
+<title>بۆ سومەیەی خۆشەویستم 💗</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-  :root{--gold:#f4b9a0;--cream:#fff0f5}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;min-height:100%}
-  body{
-    background:linear-gradient(165deg,#0e1330 0%,#231a4d 55%,#4a2a6e 100%) fixed;color:var(--cream);
-    font-family:'Amiri','Vazirmatn','Noto Naskh Arabic',Tahoma,serif;line-height:1.9;overflow-x:hidden;
-  }
-  body.lock{overflow:hidden}
-  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-
-  /* ---------- splash (easy door) ---------- */
-  #splash{
-    position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
-    background:linear-gradient(165deg,#0e1330 0%,#231a4d 55%,#4a2a6e 100%);transition:opacity .9s ease,visibility .9s ease;
-  }
-  #splash.gone{opacity:0;visibility:hidden}
-  .sp-hi{font-size:clamp(2rem,9vw,3rem);font-weight:700;color:var(--gold);line-height:1.6;opacity:0;animation:up 1.2s ease .2s forwards}
-  .sp-sub{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:1rem;color:#e3d3ee;margin:6px 0 22px;opacity:0;animation:up 1.2s ease .8s forwards}
-  .door{background:none;border:none;padding:0;cursor:pointer;opacity:0;animation:up 1.2s ease 1.3s forwards;filter:drop-shadow(0 10px 24px rgba(255,90,140,.55))}
-  .door svg{width:150px;height:140px;display:block;animation:beat 1.6s ease-in-out infinite}
-  .door:active svg{transform:scale(.92)}
-  .sp-hint{font-family:'Vazirmatn',sans-serif;font-size:.9rem;color:#e3d3ee;margin-top:14px;opacity:0;animation:up 1s ease 2.2s forwards}
-  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.13)}60%{transform:scale(1)}}
-  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-
-  .mail{position:relative;width:220px;height:146px;perspective:700px;animation:flt 3s ease-in-out infinite;filter:drop-shadow(0 12px 22px rgba(255,90,140,.45))}
-  @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  body{overflow:hidden;user-select:none;-webkit-user-select:none}
+  .layer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(180deg,var(--bg),var(--bg2));transition:opacity 1s,visibility 1s}
+  .layer.gone{opacity:0;visibility:hidden;pointer-events:none}
+  #splash{z-index:20} #gifts{z-index:15} #gifts.gone{opacity:0}
+  .hi{font-size:1.4rem;font-weight:800;margin:0 0 4px} .hint{font-size:.9rem;color:var(--soft);margin:0 0 26px}
+  .door{background:none;border:none;padding:0;cursor:pointer}
+  .mail{position:relative;width:220px;height:146px;perspective:700px;animation:flt 3s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(212,85,143,.35))}
+  @keyframes flt{50%{transform:translateY(-8px)}}
   .mail i,.mail b{position:absolute;display:block}
-  .mail .bk{inset:0;background:#d99a82;border-radius:10px}
-  .mail .ml{left:14px;right:14px;top:8px;height:118px;border-radius:6px;z-index:2;transition:transform .9s ease .4s;box-shadow:0 2px 8px rgba(0,0,0,.25);background:repeating-linear-gradient(#fff6e6 0 17px,#f0d9c0 17px 18px)}
-  .mail .fr{inset:0;z-index:3;border-radius:10px;background:linear-gradient(135deg,#f8d9c4,#e8ae93);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
-  .mail .fp{top:0;left:0;width:100%;height:64%;z-index:4;transform-origin:top;background:linear-gradient(#e0997f,#c9765f);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s ease,z-index 0s .35s}
-  .mail .sl{left:50%;top:58%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;z-index:5;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:radial-gradient(circle at 35% 30%,#ff6d8a,#b3123f);box-shadow:0 3px 8px rgba(0,0,0,.4);transition:.4s;animation:beat 1.6s ease-in-out infinite}
-  .door.open .fp{transform:rotateX(180deg);z-index:1}
-  .door.open .ml{transform:translateY(-78px)}
-  .door.open .sl{opacity:0;transform:scale(1.8)}
-  .door.open .mail{animation:none}
-  /* ---------- gifts ---------- */
-  #gifts{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(165deg,#0e1330 0%,#231a4d 55%,#4a2a6e 100%);transition:opacity 1s,visibility 1s;opacity:0;visibility:hidden}
-  #gifts.show{opacity:1;visibility:visible}
-  #gifts h2{font-size:clamp(1.5rem,7vw,2rem);color:var(--gold);margin:0 0 18px;line-height:1.6}
-  #gl2{font-size:clamp(1.35rem,6vw,1.7rem);line-height:2.1;max-width:420px;min-height:7em;display:flex;align-items:center;justify-content:center;transition:opacity .7s}
-  #gift-go{display:none;font-family:'Vazirmatn',sans-serif;font-weight:600;color:#1d1440;background:linear-gradient(135deg,#ffd6c4,#e8957d);border:none;border-radius:999px;padding:10px 28px;cursor:pointer;margin-top:10px}
-  #gift-skip{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.8rem;color:#e3d3ee;background:none;border:1px solid rgba(244,185,160,.4);border-radius:999px;padding:3px 14px;cursor:pointer}
-  .gl{font-size:1.1rem;color:#ffd6c4;min-height:3.8em;margin:4px 0 8px;transition:opacity .7s;line-height:1.9}
-  /* ---------- hub ---------- */
-  #hub{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 16px 50px;opacity:0;transition:opacity 1s ease}
-  #hub.show{opacity:1}
-  .hi2{font-size:1.25rem;color:var(--gold);font-weight:700}
-  h1{font-size:clamp(2rem,9vw,2.8rem);margin:.05em 0 0;line-height:1.6}
-  .sub{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.92rem;color:#e3d3ee;margin:0 0 6px}
-  .newline{font-family:'Vazirmatn',sans-serif;font-size:.9rem;color:#1d1440;background:linear-gradient(135deg,#ffd6c4,#e8957d);display:inline-block;padding:4px 14px;border-radius:999px;margin:6px 0 16px;font-weight:600}
-  .newline[hidden]{display:none}
-
-  .card{
-    position:relative;border-radius:22px;padding:18px 16px;cursor:pointer;overflow:hidden;
-    border:1px solid rgba(244,185,160,.38);box-shadow:0 12px 30px rgba(0,0,0,.35);
-    display:flex;flex-direction:column;justify-content:flex-end;min-height:170px;
-    opacity:0;animation:up .8s ease forwards;transition:transform .15s ease;
-  }
-  .card:active{transform:scale(.97)}
-  .card .em{font-size:2.5rem;line-height:1.2;margin-bottom:auto}
-  .card h3{font-size:1.28rem;margin:6px 0 0;line-height:1.6;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-  .card p{font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.82rem;margin:2px 0 0;color:#ffeee0;opacity:.9;line-height:1.7}
-  .card small{font-family:'Vazirmatn',sans-serif;font-size:.72rem;color:#ffd6c4;margin-top:8px;opacity:.85}
-  .badge{
-    position:absolute;top:12px;left:12px;font-family:'Vazirmatn',sans-serif;font-size:.72rem;font-weight:700;color:#1d1440;
-    background:linear-gradient(135deg,#ffd6c4,#e8957d);padding:2px 10px;border-radius:999px;animation:pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-  .hero{min-height:210px;margin-bottom:14px}
-  .hero .em{font-size:3.2rem}
-  .hero h3{font-size:1.6rem}
-  .tag{position:absolute;top:14px;right:16px;font-family:'Vazirmatn',sans-serif;font-size:.78rem;color:#ffd6c4;letter-spacing:.02em}
+  .bk{inset:0;background:#e3a3b8;border-radius:12px}
+  .ml{left:14px;right:14px;top:8px;height:118px;border-radius:6px;z-index:2;transition:transform .9s ease .4s;box-shadow:0 2px 8px rgba(0,0,0,.2);background:repeating-linear-gradient(#fffaf0 0 17px,#f0dccb 17px 18px)}
+  .fr{inset:0;z-index:3;border-radius:12px;background:linear-gradient(135deg,#ffd9e4,#f0a9c0);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+  .fp{top:0;left:0;width:100%;height:64%;z-index:4;transform-origin:top;background:linear-gradient(#e888a8,#d4558f);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s ease,z-index 0s .35s}
+  .sl{left:50%;top:58%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;z-index:5;display:flex!important;align-items:center;justify-content:center;font-size:1.15rem;background:radial-gradient(circle at 35% 30%,#ff7a9c,#b3123f);box-shadow:0 3px 8px rgba(0,0,0,.35);transition:.4s}
+  .door.open .fp{transform:rotateX(180deg);z-index:1} .door.open .ml{transform:translateY(-78px)} .door.open .sl{opacity:0;transform:scale(1.8)} .door.open .mail{animation:none}
+  #gifts h2{font-size:1.5rem;margin:0 0 14px;color:var(--rose)}
+  #gl2{font-size:1.5rem;line-height:2.1;max-width:420px;min-height:7em;display:flex;align-items:center;justify-content:center;transition:opacity .7s}
+  #go{display:none;margin-top:10px} #skip{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;padding:4px 14px;font-size:.8rem}
+  /* app */
+  #app{position:fixed;inset:0;display:none;flex-direction:column} #app.on{display:flex}
+  #pages{flex:1;overflow-y:auto;padding:max(22px,env(safe-area-inset-top)) 18px 100px}
+  .pg{display:none;max-width:520px;margin:0 auto} .pg.act{display:block;animation:up .5s ease}
+  .top h1{font-size:1.6rem;margin:0;line-height:1.6} .top p{margin:0 0 16px;color:var(--soft);font-size:.9rem}
+  .gl{font-size:1.25rem;line-height:2;min-height:4em;margin:0 0 14px;color:var(--rose);transition:opacity .7s;text-align:center}
+  .daily{padding:18px;margin-bottom:14px;text-align:center} .daily small{color:var(--soft);font-size:.78rem} .daily p{margin:6px 0 0;font-size:1.3rem;line-height:2}
+  .hero{padding:22px 20px;margin-bottom:16px;cursor:pointer;background:linear-gradient(135deg,rgba(255,143,179,.35),rgba(232,162,107,.3))}
+  .hero .e{font-size:2.6rem} .hero h2{margin:4px 0 2px;font-size:1.3rem} .hero p{margin:0 0 12px;color:var(--soft);font-size:.88rem}
+  .pbar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:12px} .pbar b{display:block;height:100%;background:linear-gradient(90deg,var(--rose2),var(--gold))}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .foot{text-align:center;font-family:'Vazirmatn',sans-serif;font-weight:300;font-size:.88rem;color:#e3d3ee;margin-top:28px}
-
-  /* ---------- viewer ---------- */
-  #viewer{position:fixed;inset:0;z-index:20;background:#0a0d24;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
-  #viewer.open{opacity:1;visibility:visible}
-  #back{
-    position:absolute;z-index:30;top:max(10px,env(safe-area-inset-top));right:10px;
-    font-family:'Vazirmatn',sans-serif;font-size:.85rem;font-weight:600;color:#fff;background:rgba(0,0,0,.45);
-    border:1px solid rgba(244,185,160,.55);border-radius:999px;padding:6px 14px;cursor:pointer;
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  }
-  #frame{flex:1;width:100%;border:0;background:#0a0d24}
+  .it{padding:16px 12px;text-align:center;cursor:pointer;transition:transform .15s} .it:active{transform:scale(.96)}
+  .it .e{font-size:2rem;line-height:1.4} .it h3{margin:2px 0;font-size:.95rem;line-height:1.6} .it p{margin:0;font-size:.74rem;color:var(--soft);line-height:1.6}
+  nav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:480px;margin:0 auto;display:flex;padding:6px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  nav button{flex:1;border:none;background:none;border-radius:20px;padding:8px 2px;color:var(--soft);font:600 .72rem 'Vazirmatn',sans-serif;cursor:pointer;transition:.25s}
+  nav button span{display:block;font-size:1.3rem;line-height:1.3} nav button.on{background:rgba(212,85,143,.15);color:var(--rose)}
+  #viewer{position:fixed;inset:0;z-index:30;background:var(--bg);display:none} #viewer.open{display:block;animation:up .4s}
+  #viewer iframe{width:100%;height:100%;border:0}
+  #back{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:1.1rem;cursor:pointer}
 </style>
 </head>
 <body>
 
-<canvas id="fx"></canvas>
-
-<!-- ======= SPLASH: tap the heart to come in ======= -->
-<section id="splash">
-  <div class="sp-hi" id="hi"></div>
-  <p class="sp-sub">ئەمە ژوورەکەی ئێمەیە، تەنیا بۆ تۆ 💌</p>
-  <button class="door" id="door" aria-label="مۆرەکە بشکێنە بۆ ئەوەی بچیتە ژوورەوە">
-    <div class="mail"><i class="bk"></i><i class="ml"></i><i class="fr"></i><i class="fp"></i><b class="sl">💗</b></div>
-  </button>
-  <div class="sp-hint">مۆری نامەکە بشکێنە بۆ ئەوەی بیکەیتەوە 💌</div>
+<section class="layer" id="splash">
+  <p class="hi">بۆ سومەیەی خۆشەویستم 💗</p>
+  <p class="hint">مۆری نامەکە بشکێنە بۆ ئەوەی بیکەیتەوە 💌</p>
+  <button class="door" id="door" aria-label="نامەکە بکەرەوە"><div class="mail"><i class="bk"></i><i class="ml"></i><i class="fr"></i><i class="fp"></i><b class="sl">💗</b></div></button>
 </section>
 
-<section id="gifts">
-  <button id="gift-skip">تێپەڕە</button>
+<section class="layer gone" id="gifts">
+  <button class="btn ghost" id="skip">تێپەڕە</button>
   <h2>ئەوەی تۆ پێت بەخشیم 🎁</h2>
-  <div id="gl2"></div>
-  <button id="gift-go">بچۆ ناو ئەپەکە 💗</button>
+  <div id="gl2" class="serif"></div>
+  <button class="btn" id="go">بچۆ ناو ئەپەکە 💗</button>
 </section>
 
-<!-- ======= HUB ======= -->
-<main id="hub">
-  <div class="hi2" id="hi2"></div>
-  <h1>ئەلبومی ئێمە 🎞️</h1>
-  <p class="sub" id="sub"></p>
-  <p class="gl" id="gl"></p>
-  <div class="newline" id="newline" hidden></div>
-  <div id="hero"></div>
-  <div class="grid" id="grid"></div>
-  <p class="foot">هەر ڕۆژێک شتێکی نوێ دێت 💗</p>
-</main>
-
-<!-- ======= VIEWER (opens each item inside the album) ======= -->
-<div id="viewer">
-  <button id="back">‹ گەڕانەوە بۆ ئەلبوم</button>
-  <iframe id="frame" title="بابەت" allow="autoplay; vibrate"></iframe>
+<div id="app">
+  <div id="pages">
+    <section class="pg act" id="p-home">
+      <div class="top"><h1>سڵاو سومەیە 💗</h1><p id="date"></p></div>
+      <div class="gl serif" id="gl"></div>
+      <div class="card daily"><small>کارتی ئەمڕۆ</small><p class="serif" id="daily"></p></div>
+      <div class="card hero" data-open="future.html"><div class="e">🏡</div><h2>ماڵی داهاتووی ئێمە</h2><p>خۆت داهاتووەکەمان دروست بکە</p><div class="pbar"><b id="hp" style="width:0"></b></div><button class="btn">بەردەوام بە</button></div>
+      <div class="grid" id="fav"></div>
+    </section>
+    <section class="pg" id="p-future">
+      <div class="top"><h1>داهاتوو 🏡</h1><p>ئەو ڕۆژانەی کە بەیەکەوە دەیانژین</p></div>
+      <div class="card hero" data-open="future.html"><div class="e">🏡</div><h2>ماڵی داهاتووی ئێمە</h2><p>ماڵەکە دروست بکە، ڕۆژێکی تێدا بژی، و ئاواتەکانت بنووسە</p><div class="pbar"><b id="fp" style="width:0"></b></div><button class="btn" id="fb">دەست پێبکە</button></div>
+      <div class="grid" id="fut"></div>
+    </section>
+    <section class="pg" id="p-parts"><div class="top"><h1>بەشەکان 🧩</h1><p>چیرۆک و یاری و سوپرایز</p></div><div class="grid" id="parts"></div></section>
+    <section class="pg" id="p-mem"><div class="top"><h1>یادگاری 📷</h1><p>ئەوەی کە بەیەکەوە ماوەتەوە</p></div><div class="grid" id="mem"></div></section>
+  </div>
+  <nav id="nav">
+    <button data-t="home" class="on"><span>🏠</span>ماڵەوە</button>
+    <button data-t="future"><span>🏡</span>داهاتوو</button>
+    <button data-t="parts"><span>🧩</span>بەشەکان</button>
+    <button data-t="mem"><span>📷</span>یادگاری</button>
+  </nav>
 </div>
+
+<div id="viewer"><button id="back" aria-label="گەڕانەوە">✕</button><iframe id="frame" title="" allow="autoplay"></iframe></div>
 
 <script>
 (function(){
   'use strict';
   const $ = id => document.getElementById(id);
   const toKu = v => String(v).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-
-  /* =========================================================
-     ✍️  لێرەوە شتی نوێ زیاد بکە
-     هەر بابەتێک یەک دێڕە. بۆ بابەتی نوێ:
-       ١. فایلی HTMLی نوێ لە هەمان فۆڵدەر دابنێ (نموونە: day5.html)
-       ٢. دێڕێک لە خوارەوە لە کۆتایی لیستەکە زیاد بکە
-     ڕەنگ: wine | night | emerald | rose | gold | plum
-     بەروار بە شێوەی: 'ساڵ-مانگ-ڕۆژ'
-     ========================================================= */
+  const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+  /* ✍️ ناوەڕۆکی ئەپەکە: لێرە دەتوانیت بگۆڕیت. g: parts یان mem */
   const ITEMS = [
-    {id: 'journey',    file: 'journey.html',    emoji: '✨', title: 'سەفەری ئاسمان',        desc: 'ئەستێرەکان و چیرۆکی ئێمە',               date: '2026-11-15', color: 'night'},
-    {id: 'story',      file: 'story.html',      emoji: '💌', title: 'نامەی کارتەکان',      desc: 'کارت بە کارت، هێدی هێدی بیخوێنەوە',      date: '2026-11-18', color: 'wine'},
-    {id: 'dictionary', file: 'dictionary.html', emoji: '📖', title: 'فەرهەنگی ئێمە',        desc: 'ئەو وشانەی تەنیا ئێمە لێیان تێدەگەین',   date: '2026-11-19', color: 'plum'},
-    {id: 'quotes',     file: 'quotes.html',     emoji: '💬', title: 'وتەی ئەمڕۆی سومەیە',  desc: 'ئەو ڕستە شیرینانەی هەموو ڕۆژێک',         date: '2026-11-19', color: 'emerald'},
-    {id: 'reasons',    file: 'reasons.html',    emoji: '💗', title: 'هۆکارێک بۆ خۆشویستنت', desc: 'هەر ڕۆژێک هۆکارێکی نوێ',                 date: '2026-11-19', color: 'rose'},
-    {id: 'gallery',    file: 'gallery.html',    emoji: '🎨', title: 'گەنجینەی دروستکراوەکان', desc: 'ڕەسم، وێنە و ڤیدیۆکانی ئێمە',          date: '2026-11-20', color: 'gold'},
-    {id: 'game',       file: 'game.html',       emoji: '🌌', title: 'ئاسمانی دڵەکان',        desc: 'یاری بکە و هەستەکانم بدۆزەرەوە',        date: '2026-11-23', color: 'rose'},
-    {id: 'hug',        file: 'hug.html',        emoji: '🫂', title: 'باوەشی بێ کۆتایی',      desc: 'باوەش، ماچ و بلیتی ڕۆمانسی',            date: '2026-11-28', color: 'wine'},
-    {id: 'contract',   file: 'contract.html',   emoji: '📜', title: 'پەیمانی ئێمە',          desc: 'شتە خۆشەکان، ماڵەوە و ئیمزا',            date: '2026-11-29', color: 'gold'},
-    {id: 'sky',        file: 'sky.html',        emoji: '⭐', title: 'ئاسمانی سوپاس',         desc: 'ئەستێرەکان بگیرسێنە و نامەکان بکەرەوە',  date: '2026-12-02', color: 'night'},
-    {id: 'surprise',   file: 'surprise.html',   emoji: '🎁', title: 'سندوقی سوپرایزەکان',    desc: 'دەنگ و وێنەی تایبەت',                    date: '2026-12-03', color: 'plum'},
-    {id: 'letter',     file: 'letter.html',     emoji: '🕯️', title: 'ئەگەر دڵت ویست',       desc: 'بەشێکی ئارەزوومەندانە و ئارام',          date: '2026-12-04', color: 'emerald'},
-    {id: 'story2',     file: 'story2.html',     emoji: '💍', title: 'ئەو ڕۆژەی گەیشتینە یەک', desc: 'چیرۆکی ئێمە، لە یەکەم ڤۆیسەوە تا هەتا هەتایە', date: '2026-12-08', color: 'wine'}
+    {f:'story2.html',  e:'💍', t:'ئەو ڕۆژەی گەیشتینە یەک', d:'چیرۆکی ئێمە',               g:'parts', fav:1},
+    {f:'letter.html',  e:'🕯️', t:'ئەگەر دڵت ویست',         d:'بەشێکی ئارام',              g:'parts', fav:1},
+    {f:'hug.html',     e:'🫂', t:'باوەشی بێ کۆتایی',       d:'باوەش، ماچ و بلیت',         g:'parts', fav:1},
+    {f:'story.html',   e:'💌', t:'نامەی کارتەکان',          d:'کارت بە کارت',              g:'parts'},
+    {f:'reasons.html', e:'💗', t:'هۆکارێک بۆ خۆشویستنت',    d:'هەر هۆکارێک بە جیا',        g:'parts'},
+    {f:'quotes.html',  e:'✨', t:'وتەی ئەمڕۆی سومەیە',      d:'وتەیەک بۆ ئەمڕۆ',           g:'parts'},
+    {f:'game.html',    e:'❤️', t:'ئاسمانی دڵەکان',          d:'یاری',                      g:'parts'},
+    {f:'contract.html',e:'📜', t:'پەیمانی ئێمە',            d:'کارت، ماڵەوە و ئیمزا',      g:'parts'},
+    {f:'sky.html',     e:'⭐', t:'ئاسمانی سوپاس',           d:'ئەستێرە و نامە',            g:'parts'},
+    {f:'surprise.html',e:'🎁', t:'سندوقی سوپرایزەکان',      d:'دەنگ و وێنە',               g:'mem'},
+    {f:'gallery.html', e:'🖼️', t:'گەنجینەی دروستکراوەکان',  d:'وێنە و ڤیدیۆ',              g:'mem'},
+    {f:'journey.html', e:'🚀', t:'سەفەری ئاسمان',           d:'گەشتێکی بچووک',             g:'mem'},
+    {f:'dictionary.html',e:'📖',t:'فەرهەنگی ئێمە',          d:'وشەکانی ئێمە',              g:'mem'}
   ];
-  /* ========================================================= */
-
-  const BG = {
-    wine:    'linear-gradient(160deg,#231a4d,#7b2d8e)',
-    night:   'linear-gradient(160deg,#1a1245,#4a2a85)',
-    emerald: 'linear-gradient(160deg,#0b4a3c,#2e7a5a)',
-    rose:    'linear-gradient(160deg,#7b2d8e,#d24b78)',
-    gold:    'linear-gradient(160deg,#3d5a9e,#6f8fe0)',
-    plum:    'linear-gradient(160deg,#4d2162,#9a47a0)'
-  };
-  const MONTHS = ['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەمووز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
-  function fmt(iso){
-    const p = iso.split('-').map(Number);
-    return toKu(p[2]) + 'ی ' + MONTHS[p[1] - 1];
-  }
-
-  /* ---------- greeting by time of day ---------- */
-  const h = new Date().getHours();
-  let hi, sub;
-  if (h >= 5 && h < 11){ hi = 'بەیانیت باش سومەیە ☀️'; sub = 'ڕۆژێکی جوانت هەبێت 💗'; }
-  else if (h >= 11 && h < 15){ hi = 'نیوەڕۆت باش سومەیە 🌤️'; sub = 'تێر بوویت؟ 😄'; }
-  else if (h >= 15 && h < 19){ hi = 'ئێوارەت باش سومەیە 🌇'; sub = 'ئاسوودە بیت 💗'; }
-  else { hi = 'شەوت باش سومەیە 🌙'; sub = 'ئاسوودە بخەویت 💗'; }
-  $('hi').textContent = hi;
-  $('hi2').textContent = hi;
-  $('sub').textContent = 'هەموو ئەو شتانەی بۆ تۆم دروست کردوون لێرەن، پەنجە لەسەر هەر یەکێک بنێ';
-
-  /* ---------- seen / new badges ---------- */
-  const KEY = 'sumaya_seen_v1';
-  let seen = {};
-  try { seen = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { seen = {}; }
-  function markSeen(id){
-    seen[id] = 1;
-    try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
-  }
-
-  /* ---------- render ---------- */
-  const sorted = ITEMS.map((it, i) => Object.assign({i: i}, it)).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : b.i - a.i);
-
-  function mkCard(it, big, delay){
-    const c = document.createElement('div');
-    c.className = 'card' + (big ? ' hero' : '');
-    c.style.background = BG[it.color] || BG.wine;
-    c.style.animationDelay = delay + 's';
-    if (big){ const t = document.createElement('div'); t.className = 'tag'; t.textContent = 'نوێترین ✨'; c.appendChild(t); }
-    if (!seen[it.id]){ const b = document.createElement('div'); b.className = 'badge'; b.textContent = 'نوێ ✨'; c.appendChild(b); }
-    const em = document.createElement('div'); em.className = 'em'; em.textContent = it.emoji; c.appendChild(em);
-    const t = document.createElement('h3'); t.textContent = it.title; c.appendChild(t);
-    const p = document.createElement('p'); p.textContent = it.desc; c.appendChild(p);
-    const s = document.createElement('small'); s.textContent = fmt(it.date); c.appendChild(s);
-    c.addEventListener('click', () => openItem(it.id, true));
-    return c;
-  }
-  function render(){
-    $('hero').innerHTML = ''; $('grid').innerHTML = '';
-    if (!sorted.length) return;
-    $('hero').appendChild(mkCard(sorted[0], true, 0.1));
-    sorted.slice(1).forEach((it, k) => $('grid').appendChild(mkCard(it, false, 0.25 + k * 0.1)));
-    const n = sorted.filter(it => !seen[it.id]).length;
-    const nl = $('newline');
-    if (n > 0){ nl.hidden = false; nl.textContent = toKu(n) + ' شتی نوێت هەیە 💌'; } else nl.hidden = true;
-  }
-  render();
-
-  /* ---------- door ---------- */
-  /* ✍️ ئەوەی تۆ پێت بەخشیم: لێرە دەتوانیت بیگۆڕیت */
   const GIFTS = [
     '🧠 لەگەڵ تۆ، مێشکم بەهێزتر بووە و تەرکیزم زیاتر بووە. هەست دەکەم هەموو شتێک ڕوونترە',
     '😴 خەوم خۆشتر بووە. بە بیرکردنەوە لە تۆ بە ئارامی دەخەوم 🌙',
@@ -241,77 +120,52 @@
     '🕊️ فێری ئارامی بووم، و ئەمە دیاریی تۆیە'
   ];
   const GIFT_END = 'سوپاس بۆ ئەو هەموو شتانە، و بۆ ئەو شتانەی هێشتا نەمزانیوە کە پێت بەخشیوم 💗';
-  function fadeText(el, t){ el.style.opacity = 0; setTimeout(() => { el.textContent = t; el.style.opacity = 1; }, 600); }
-  let gi = 0, gt;
-  function giftStep(){
-    const el = $('gl2');
-    if (gi < GIFTS.length){ fadeText(el, GIFTS[gi++]); gt = setTimeout(giftStep, 4200); }
-    else { fadeText(el, GIFT_END); $('gift-go').style.display = 'inline-block'; }
-  }
-  function enterHub(){
-    clearTimeout(gt); $('gifts').classList.remove('show');
-    $('hub').classList.add('show');
-    let li = 0; const gl = $('gl'); gl.textContent = GIFTS[0];
-    setInterval(() => { li = (li + 1) % GIFTS.length; fadeText(gl, GIFTS[li]); }, 6000);
-  }
-  let opened = false;
-  $('door').addEventListener('click', () => {
-    if (opened) return; opened = true; $('door').classList.add('open');
-    if (navigator.vibrate) try { navigator.vibrate([40, 50, 90]); } catch (e) {}
-    setTimeout(() => {
-      $('splash').classList.add('gone');
-      $('gifts').classList.add('show'); setTimeout(giftStep, 900);
-    }, 1500);
-  });
-  $('gift-go').addEventListener('click', enterHub);
-  $('gift-skip').addEventListener('click', enterHub);
+  const DAILY = [
+    'تۆ لای من زۆر گرنگیت، گرنگتر لەوەی بە وشە بتوانم بیڵێم 💗',
+    'باوەشەکانت ماڵی منن، و ماچەکانت ئارامی دڵم 🫂💋',
+    'لە دڵمدا شوێنێکت هەیە کە هیچ کەسێکی تر ناتوانێت بیگرێتەوە 🤍',
+    'هەر کاتێک بیرم لە جوانترین شت کردەوە، تۆ دێیتە بەرچاوم ✨',
+    'شەوێکی ئارامت هەبێت گیانم، و بزانە زۆر خۆشم دەوێیت 🌙',
+    'پێکەنینەکەت هێشتا لە مێشکمدایە، و هەرگیز لە بیرم ناچێتەوە 🤭',
+    'ئەگەر هەموو ئەستێرەکان بژمێرم، خۆشەویستیی تۆ هێشتا لە هەموویان زیاترە 🌟'
+  ];
+  /* ========================================================= */
+  const fade = (el, t) => { el.style.opacity = 0; setTimeout(() => { el.textContent = t; el.style.opacity = 1; }, 600); };
+  const card = it => { const d = document.createElement('div'); d.className = 'card it'; d.innerHTML = '<div class="e">' + it.e + '</div><h3>' + it.t + '</h3><p>' + it.d + '</p>'; d.onclick = () => open(it.f); return d; };
+  ITEMS.forEach(it => { if (it.fav) $('fav').appendChild(card(it)); if (it.g) $(it.g).appendChild(card(it)); });
+  [{f:'story2.html', e:'💍', t:'چیرۆکی ئێمە', d:'ئەو ڕۆژەی گەیشتینە یەک'}, {f:'letter.html', e:'🕯️', t:'ئەگەر دڵت ویست', d:'ئاواتی ئارام'}].forEach(it => $('fut').appendChild(card(it)));
 
-  /* ---------- viewer ---------- */
-  function openItem(id, push){
-    const it = ITEMS.find(x => x.id === id); if (!it) return;
-    $('frame').src = it.file;
-    $('viewer').classList.add('open');
-    document.body.classList.add('lock');
-    markSeen(id);
-    if (push) { try { history.pushState({id: id}, '', '#' + id); } catch (e) {} }
-  }
-  function closeViewer(fromPop){
-    $('viewer').classList.remove('open');
-    document.body.classList.remove('lock');
-    setTimeout(() => { $('frame').src = 'about:blank'; }, 350);
-    render();
-    if (!fromPop && location.hash){
-      try { history.back(); } catch (e) {}
-      setTimeout(() => { if (location.hash){ try { history.replaceState(null, '', location.pathname); } catch (e) {} } }, 250);
-    }
-  }
-  $('back').addEventListener('click', () => closeViewer(false));
-  addEventListener('popstate', () => {
-    if (!location.hash) closeViewer(true);
-    else openItem(location.hash.slice(1), false);
-  });
-  if (location.hash){ try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  const dt = new Date(); $('date').textContent = toKu(dt.getFullYear() + '/' + (dt.getMonth() + 1) + '/' + dt.getDate());
+  $('daily').textContent = DAILY[Math.floor(dt / 864e5) % DAILY.length];
+  function pct(){ let p = 0; try { p = (JSON.parse(localStorage.getItem('sumaya_future_v1') || '{}').pct) || 0; } catch (e) {}
+    $('hp').style.width = p + '%'; $('fp').style.width = p + '%'; $('fb').textContent = p >= 100 ? 'کارتەکەم ببینەوە 💍' : (p > 0 ? 'بەردەوام بە' : 'دەست پێبکە'); }
+  pct();
 
-  /* ---------- floating dust ---------- */
-  (function(){
-    const cv = $('fx'), g = cv.getContext('2d'); let W, H, ps = [];
-    function resize(){
-      const dpr = Math.min(devicePixelRatio || 1, 1.75); W = innerWidth; H = innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ps = Array.from({length: 55}, () => ({x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8, vy: .15 + Math.random() * .5, ph: Math.random() * 6.28}));
-    }
-    function frame(){
-      g.clearRect(0, 0, W, H);
-      for (const q of ps){
-        q.ph += .02; q.y -= q.vy; q.x += Math.sin(q.ph) * .25;
-        if (q.y < -10){ q.y = H + 10; q.x = Math.random() * W; }
-        g.fillStyle = 'rgba(255,225,160,' + (.2 + .55 * Math.abs(Math.sin(q.ph))) + ')';
-        g.beginPath(); g.arc(q.x, q.y, q.r, 0, 6.283); g.fill();
-      }
-      requestAnimationFrame(frame);
-    }
-    addEventListener('resize', resize); resize(); requestAnimationFrame(frame);
-  })();
+  /* tabs */
+  document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.pg').forEach(p => p.classList.toggle('act', p.id === 'p-' + b.dataset.t)); $('pages').scrollTop = 0; vib(15);
+  });
+  document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => open(el.dataset.open));
+
+  /* viewer */
+  function open(f){ $('frame').src = f; $('viewer').classList.add('open'); history.pushState({v: 1}, ''); }
+  function close(){ $('viewer').classList.remove('open'); $('frame').src = 'about:blank'; pct(); }
+  $('back').onclick = () => history.back();
+  addEventListener('popstate', () => { if ($('viewer').classList.contains('open')) close(); });
+
+  /* splash -> gifts -> app */
+  let gi = 0, gt, opened = false;
+  function step(){ const el = $('gl2'); if (gi < GIFTS.length){ fade(el, GIFTS[gi++]); gt = setTimeout(step, 4200); } else { fade(el, GIFT_END); $('go').style.display = 'inline-block'; } }
+  function enter(){
+    clearTimeout(gt); $('gifts').classList.add('gone'); $('app').classList.add('on');
+    let li = 0; $('gl').textContent = GIFTS[0]; setInterval(() => { li = (li + 1) % GIFTS.length; fade($('gl'), GIFTS[li]); }, 6000);
+  }
+  $('door').onclick = () => {
+    if (opened) return; opened = true; $('door').classList.add('open'); vib([40, 50, 90]);
+    setTimeout(() => { $('splash').classList.add('gone'); $('gifts').classList.remove('gone'); setTimeout(step, 900); }, 1500);
+  };
+  $('go').onclick = enter; $('skip').onclick = enter;
 })();
 </script>
 </body>

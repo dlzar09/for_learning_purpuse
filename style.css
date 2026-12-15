@@ -1,0 +1,11 @@
+/* ✍️ ڕەنگ و فۆنتی هەموو ئەپەکە لێرەوە دەگۆڕدرێت */
+:root{--bg:#fbf5f2;--bg2:#f6e4ea;--ink:#2b2030;--soft:#7a6a80;--rose:#d4558f;--rose2:#ff8fb3;--gold:#e8a26b;--card:rgba(255,255,255,.78);--line:rgba(43,32,48,.1);--shadow:0 10px 30px rgba(212,85,143,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#15101f;--bg2:#2a1634;--ink:#f6edf6;--soft:#b9a6c2;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font-family:'Vazirmatn','Noto Naskh Arabic',Tahoma,sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Amiri','Noto Naskh Arabic',serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.btn{font:600 .95rem 'Vazirmatn',sans-serif;color:#fff;background:linear-gradient(135deg,var(--rose2),var(--rose));border:none;border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 8px 20px rgba(212,85,143,.35);transition:transform .15s}
+.btn:active{transform:scale(.96)} .btn.ghost{background:none;color:var(--soft);box-shadow:none;border:1px solid var(--line)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
