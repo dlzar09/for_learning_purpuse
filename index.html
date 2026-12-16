@@ -69,6 +69,7 @@
       <div class="gl serif" id="gl"></div>
       <div class="card daily"><small>کارتی ئەمڕۆ</small><p class="serif" id="daily"></p></div>
       <div class="card hero" data-open="future.html"><div class="e">🏡</div><h2>ماڵی داهاتووی ئێمە</h2><p>خۆت داهاتووەکەمان دروست بکە</p><div class="pbar"><b id="hp" style="width:0"></b></div><button class="btn">بەردەوام بە</button></div>
+      <div class="card hero" id="nightc" data-open="night.html" style="display:none;background:linear-gradient(135deg,#2a1850,#120d2e);color:#f4eaf8"><div class="e">🌙</div><h2>شەوباشی ئێمە</h2><p style="color:#c9b8d8">مۆمێک و هەناسەیەک و خەونێک بۆ ئەمشەو</p><button class="btn">با دەست پێبکەین</button></div>
       <div class="grid" id="fav"></div>
     </section>
     <section class="pg" id="p-future">
@@ -105,6 +106,7 @@
     {f:'quotes.html',  e:'✨', t:'وتەی ئەمڕۆی سومەیە',      d:'وتەیەک بۆ ئەمڕۆ',           g:'parts'},
     {f:'game.html',    e:'❤️', t:'ئاسمانی دڵەکان',          d:'یاری',                      g:'parts'},
     {f:'contract.html',e:'📜', t:'پەیمانی ئێمە',            d:'کارت، ماڵەوە و ئیمزا',      g:'parts'},
+    {f:'night.html',   e:'🌙', t:'شەوباشی ئێمە',            d:'مۆم و هەناسە و خەون',        g:'parts'},
     {f:'sky.html',     e:'⭐', t:'ئاسمانی سوپاس',           d:'ئەستێرە و نامە',            g:'parts'},
     {f:'surprise.html',e:'🎁', t:'سندوقی سوپرایزەکان',      d:'دەنگ و وێنە',               g:'mem'},
     {f:'gallery.html', e:'🖼️', t:'گەنجینەی دروستکراوەکان',  d:'وێنە و ڤیدیۆ',              g:'mem'},
@@ -140,6 +142,7 @@
   function pct(){ let p = 0; try { p = (JSON.parse(localStorage.getItem('sumaya_future_v1') || '{}').pct) || 0; } catch (e) {}
     $('hp').style.width = p + '%'; $('fp').style.width = p + '%'; $('fb').textContent = p >= 100 ? 'کارتەکەم ببینەوە 💍' : (p > 0 ? 'بەردەوام بە' : 'دەست پێبکە'); }
   pct();
+  { const h = dt.getHours(); if (h >= 21 || h < 5) $('nightc').style.display = 'block'; }
 
   /* tabs */
   document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
