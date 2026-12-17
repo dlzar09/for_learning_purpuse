@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2a3a">
+<title>ڕۆژێکی باراناوی 🌧️</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:linear-gradient(180deg,#23364a,#14202e);color:#f4eef8;font-family:'Vazirmatn',Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  #fog{touch-action:none;z-index:3}
+  .top{z-index:6}
+  #room{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 0 130px;background:linear-gradient(180deg,#3a2e44,#241b2c)}
+  #win{position:relative;width:min(80vw,380px);height:min(58vh,500px);border:14px solid #8a5a3c;border-radius:50% 50% 10px 10px/24% 24% 10px 10px;box-shadow:inset 0 0 0 3px #5b3a26,0 0 0 3px #5b3a26,0 16px 44px rgba(0,0,0,.6);overflow:hidden;background:#14202e;z-index:1}
+  #glass{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#23364a,#14202e)}
+  .mh,.mv{position:absolute;background:#8a5a3c;z-index:5;pointer-events:none;box-shadow:0 0 0 2px #5b3a26}
+  .mh{left:0;right:0;top:55%;height:10px} .mv{top:0;bottom:0;left:50%;width:10px;margin-left:-5px}
+  #sill{width:min(92vw,430px);height:16px;background:linear-gradient(#a3704a,#6e4630);border-radius:4px;margin-top:-1px;box-shadow:0 10px 20px rgba(0,0,0,.5);z-index:1}
+  .cur{position:absolute;top:60px;bottom:140px;width:42px;background:repeating-linear-gradient(90deg,#b0546f 0 9px,#9b4560 9px 18px);box-shadow:0 0 18px rgba(0,0,0,.4)}
+  .cur.l{left:calc(50% - min(40vw,190px) - 14px - 46px);border-radius:0 0 18px 18px} .cur.r{right:calc(50% - min(40vw,190px) - 14px - 46px);border-radius:0 0 18px 18px}
+  #sec{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:60px 18px 30px;text-align:center;pointer-events:none}
+  #sec p{margin:0;font:700 1.3rem/1.8 'Amiri',serif;color:#fff;text-shadow:0 0 14px rgba(255,200,220,.8)}
+  #glow{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(90% 70% at 50% 100%,rgba(255,170,90,.55),transparent 70%);transition:opacity 2s}
+  #flash{position:fixed;inset:0;z-index:7;background:#fff;opacity:0;pointer-events:none;transition:opacity .9s}
+  .top{position:fixed;z-index:6;top:max(14px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
+  .top h1{font-size:1.2rem;margin:0;color:#ffd6c4} .top p{font-size:.8rem;color:#b8c8d8;margin:0}
+  #snd{position:fixed;z-index:8;top:max(12px,env(safe-area-inset-top));left:12px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.1rem;cursor:pointer}
+  #bar{position:fixed;z-index:6;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}
+  #bar button{width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);font-size:1.8rem;cursor:pointer;backdrop-filter:blur(6px);transition:.4s}
+  #bar button.used{opacity:.35;transform:scale(.88)}
+  #toast{position:fixed;z-index:8;left:16px;right:16px;bottom:100px;max-width:440px;margin:0 auto;padding:14px 18px;border-radius:20px;text-align:center;background:rgba(15,22,32,.88);border:1px solid rgba(255,214,196,.5);font:400 1.15rem/2 'Amiri',serif;opacity:0;transform:translateY(10px);transition:.5s;pointer-events:none}
+  #toast.on{opacity:1;transform:none}
+  #end{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:rgba(14,22,34,.9);backdrop-filter:blur(8px)}
+  #end.on{display:flex;animation:in 1.2s ease} @keyframes in{from{opacity:0}to{opacity:1}}
+  #end h2{font-size:1.5rem;color:#ffd6c4;margin:0 0 12px} #end p{font:400 1.35rem/2.1 'Amiri',serif;max-width:420px;margin:0 0 8px}
+  #end button{font:600 .9rem 'Vazirmatn',sans-serif;color:#c9d6e2;background:none;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 22px;margin-top:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="room"><div class="cur l"></div><div class="cur r"></div><div id="win"><div id="glass"><canvas id="rain"></canvas><div id="sec"></div><canvas id="fog"></canvas></div><i class="mh"></i><i class="mv"></i></div><div id="sill"></div></div>
+<div id="glow"></div><div id="flash"></div>
+<div class="top"><h1>ڕۆژێکی باراناوی ☔</h1><p>تەمەکە بە پەنجە بسڕەوە، و شتەکانی خوارەوە بپەستێ</p></div>
+<button id="snd" aria-label="دەنگی باران">🔊</button>
+<div id="bar"></div>
+<div id="toast"></div>
+<div id="end"><h2>ڕۆژێکی باراناوی لە ماڵی خۆمان 🌧️💗</h2><p id="e1"></p><p id="e2"></p><button id="again">دووبارە</button></div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+  /* ✍️ ڕستەکان: لێرە دەتوانیت بیانگۆڕیت */
+  const HIDDEN = ['ماچێک لەسەر ناوچەوانت 💋', 'باران دەبارێت و من لە باوەشتدام 🫂', 'ئەم ڕۆژە باراناوییە جوانترین ڕۆژی منە 🌧️', 'تۆ ماڵی منیت، هەر کاتێک باران ببارێت 🏡'];
+  const THINGS = [
+    ['☕', 'چایەکی گەرم بۆ تۆ، و من بەرامبەرتم لە ماڵی خۆمان ☕'],
+    ['🧣', 'بەتانییەک بە دەوری هەردووکمان، و ماندووبوون دەڕوات 🧣'],
+    ['💡', 'چرایەکی نەرم هەڵکراوە، و دونیا بووەتە ئەم ژوورە بچووکە 💡'],
+    ['🕯️', 'مۆمێک بۆ ئەو ڕۆژەی لەگەڵ تۆ بۆ یەکەمجار باران دەبینم 🕯️']
+  ];
+  const THUNDER = 'بێ ترس، باوەشم هەیە 🫂';
+  const END1 = 'با باران ببارێت، من لە باوەشی تۆدا لە هەموو دونیا گەرمترم 💗';
+  const END_WIN = 'تۆ پەنجەرەیەک بۆ باران هەڵبژاردبوو لە ماڵی داهاتوومان، و ئەوە ئەمەیە 🌧️';
+  /* ========================================================= */
+  HIDDEN.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('sec').appendChild(p); });
+  const rc = $('rain'), rg = rc.getContext('2d'), fc = $('fog'), fg = fc.getContext('2d'); let W, H, drops = [];
+  function size(){ const g0 = $('glass'); W = g0.clientWidth; H = g0.clientHeight; const d = Math.min(devicePixelRatio || 1, 2); [rc, fc].forEach(c => { c.width = W * d; c.height = H * d; }); rg.setTransform(d, 0, 0, d, 0, 0); fg.setTransform(d, 0, 0, d, 0, 0); fillFog(1);
+    drops = Array.from({length: 130}, () => ({x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 16, v: 9 + Math.random() * 9})); }
+  function fillFog(a){ fg.globalCompositeOperation = 'source-over'; const g = fg.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(165,185,205,' + .88 * a + ')'); g.addColorStop(1, 'rgba(120,145,170,' + .9 * a + ')'); fg.fillStyle = g; fg.fillRect(0, 0, W, H); }
+  size(); addEventListener('resize', size);
+  (function loop(){
+    rg.clearRect(0, 0, W, H); rg.strokeStyle = 'rgba(200,220,240,.55)'; rg.lineWidth = 1.3; rg.beginPath();
+    drops.forEach(d => { rg.moveTo(d.x, d.y); rg.lineTo(d.x - 2, d.y + d.l); d.y += d.v; d.x -= .6; if (d.y > H){ d.y = -20; d.x = Math.random() * W; } }); rg.stroke(); requestAnimationFrame(loop);
+  })();
+  setInterval(() => fillFog(.045), 140);
+  const R = () => fc.getBoundingClientRect(); let down = false, lx, ly;
+  const wipe = (x, y) => { fg.globalCompositeOperation = 'destination-out'; fg.lineCap = 'round'; fg.lineWidth = 46; fg.beginPath(); fg.moveTo(lx == null ? x : lx, ly == null ? y : ly); fg.lineTo(x, y); fg.stroke(); lx = x; ly = y; };
+  fc.addEventListener('pointerdown', e => { down = true; lx = ly = null; fc.setPointerCapture(e.pointerId); wipe(e.clientX - R().left, e.clientY - R().top); sound(); });
+  fc.addEventListener('pointermove', e => { if (down) wipe(e.clientX - R().left, e.clientY - R().top); });
+  addEventListener('pointerup', () => { down = false; });
+
+  /* دەنگی باران (Web Audio، بێ فایل) */
+  let ac, master, on = true;
+  function sound(){
+    if (ac || !on) return; const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A();
+    const n = ac.sampleRate * 2, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); let last = 0;
+    for (let i = 0; i < n; i++){ const w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
+    const s = ac.createBufferSource(); s.buffer = buf; s.loop = true; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1400; master = ac.createGain(); master.gain.value = .35;
+    s.connect(f); f.connect(master); master.connect(ac.destination); s.start();
+  }
+  $('snd').onclick = () => { on = !on; $('snd').textContent = on ? '🔊' : '🔇'; if (!ac) sound(); else master.gain.value = on ? .35 : 0; };
+  function rumble(){
+    if (!ac || !on) return; const o = ac.createBufferSource(), n = ac.sampleRate * 3, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let l = 0;
+    for (let i = 0; i < n; i++){ l = (l + .03 * (Math.random() * 2 - 1)) / 1.03; d[i] = l * 6 * Math.exp(-i / (ac.sampleRate * .9)); }
+    o.buffer = b; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 220; o.connect(f); f.connect(ac.destination); o.start();
+  }
+  let toastT; const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 4200); };
+  function thunder(){
+    $('flash').style.opacity = .85; setTimeout(() => { $('flash').style.opacity = 0; }, 140); setTimeout(() => { rumble(); vib([80, 50, 160]); toast(THUNDER); }, 600);
+    setTimeout(thunder, 28000 + Math.random() * 15000);
+  }
+  setTimeout(thunder, 16000);
+
+  /* شتەکان */
+  let used = 0;
+  THINGS.forEach(t => { const b = document.createElement('button'); b.textContent = t[0];
+    b.onclick = () => { if (b.classList.contains('used')) return; b.classList.add('used'); used++; vib(30); sound(); toast(t[1]); $('glow').style.opacity = used * .22;
+      if (used === THINGS.length) setTimeout(finish, 5200); };
+    $('bar').appendChild(b); });
+  function finish(){
+    $('e1').textContent = END1; let win = false;
+    try { win = JSON.parse(localStorage.getItem('sumaya_future_v1') || '{}').h[3] === 2; } catch (e) {}
+    $('e2').textContent = win ? END_WIN : ''; $('end').classList.add('on'); vib([60, 40, 120]);
+  }
+  $('again').onclick = () => location.reload();
+})();
+</script>
+</body>
+</html>
