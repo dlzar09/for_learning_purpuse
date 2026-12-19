@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1030">
+<title>ڕۆژی هاوسەرگیریمان 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:linear-gradient(180deg,#0f0a24 0%,#2a1a4a 55%,#6b3a6e 100%);color:#fff2f6;font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.9;user-select:none;-webkit-user-select:none}
+  .serif{font-family:'Amiri',serif}
+  #stars i{position:fixed;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.15}}
+  .st{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;text-align:center;padding:max(26px,env(safe-area-inset-top)) 20px 28px;z-index:2}
+  .st.act{display:flex;animation:in 1s ease} @keyframes in{from{opacity:0}to{opacity:1}}
+  h1{font-size:1.45rem;margin:0;color:#ffd6c4} .tip{font-size:.84rem;color:#d8c6e6;margin:0 0 6px}
+  .btn{font:600 .95rem 'Vazirmatn',sans-serif;color:#1d1440;background:linear-gradient(135deg,#ffd6c4,#e8957d);border:none;border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:0 8px 22px rgba(255,170,150,.35)}
+  .btn.g{background:none;color:#d8c6e6;box-shadow:none;border:1px solid rgba(255,255,255,.28)} .hid{display:none!important}
+  /* path */
+  #scene{position:relative;flex:1;width:100%;max-width:420px;margin:6px 0}
+  #road{position:absolute;left:50%;bottom:0;top:6%;width:62%;margin-left:-31%;background:linear-gradient(180deg,rgba(255,200,220,.0),rgba(255,200,220,.22));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+  #dd{position:absolute;left:50%;top:6%;margin-left:-22px;font-size:2.1rem;text-align:center;line-height:1}
+  #dd small{display:block;font:600 .7rem 'Vazirmatn',sans-serif;color:#ffd6c4}
+  #ss{position:absolute;left:50%;bottom:3%;margin-left:-22px;font-size:2.1rem;text-align:center;line-height:1;transition:bottom 1.4s ease,transform 1.4s ease}
+  #ss small{display:block;font:600 .7rem 'Vazirmatn',sans-serif;color:#ffd6c4}
+  .pt{position:absolute;top:-30px;font-size:1.1rem;opacity:0;animation:fall 4s linear forwards;pointer-events:none}
+  @keyframes fall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(520px) rotate(360deg)}}
+  #vow{min-height:6.6em;font-size:1.3rem;line-height:2.05;max-width:400px;transition:opacity .8s}
+  /* ring */
+  #ringBox{display:flex;flex-direction:column;align-items:center;gap:8px}
+  #ringBtn{position:relative;width:150px;height:150px;border-radius:50%;border:none;background:radial-gradient(circle,rgba(255,220,180,.35),rgba(255,160,190,.12));font-size:4rem;cursor:pointer;touch-action:none;box-shadow:0 0 40px rgba(255,200,160,.35)}
+  #ringBtn svg{position:absolute;inset:0;transform:rotate(-90deg)} #ringBtn circle{fill:none;stroke:#ffd6c4;stroke-width:5;stroke-dasharray:439.8;stroke-dashoffset:439.8;stroke-linecap:round}
+  /* lantern */
+  textarea{width:100%;max-width:380px;min-height:90px;border-radius:18px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:400 1rem 'Vazirmatn',sans-serif;padding:12px;resize:none;direction:rtl;margin:12px 0 8px}
+  #sky{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .ln{position:absolute;bottom:-90px;width:52px;text-align:center;font-size:2.4rem;filter:drop-shadow(0 0 16px rgba(255,170,70,.9));transition:bottom 9s cubic-bezier(.2,.6,.3,1),transform 9s,opacity 2s}
+  .ln.up{transform:translateX(18px) scale(.5)}
+  .rep{font-size:1.25rem;line-height:2.05;max-width:400px;min-height:4.2em;margin-top:6px;transition:opacity 1s}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="sky"></div>
+
+<section class="st act" id="s1">
+  <h1>ڕێڕەوی گوڵەکان 🌹</h1>
+  <p class="tip" id="t1">هەر هەنگاوێک سوێندێکی D دەکاتەوە</p>
+  <div id="scene"><div id="road"></div><div id="dd">🤵<small>D</small></div><div id="ss">👰<small>S</small></div></div>
+  <div class="serif" id="vow"></div>
+  <button class="btn" id="step">هەنگاو بنێ 👣</button>
+</section>
+
+<section class="st" id="s2" style="justify-content:center">
+  <h1>ئەنگوستیلەکە 💍</h1>
+  <p class="tip">ئەنگوستیلەکە بگرە و بیهێڵەوە، وەک وەڵامی «بەڵێ»</p>
+  <div id="ringBox"><button id="ringBtn" aria-label="بەڵێ"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70"/></svg>💍</button></div>
+  <div class="serif" id="yes" style="font-size:1.4rem;min-height:5em;margin-top:18px"></div>
+  <button class="btn hid" id="n2">دواتر ✨</button>
+</section>
+
+<section class="st" id="s3" style="justify-content:center">
+  <h1>فانووسی ئاواتەکان 🏮</h1>
+  <p class="tip">ئاواتێکت بنووسە و فانووسەکە بەرز بکەرەوە بۆ ئاسمان</p>
+  <textarea id="wish" placeholder="ئاواتێک بۆ ئێمە..."></textarea>
+  <button class="btn" id="fly">فانووسەکە بەرز بکەوە 🏮</button>
+  <div class="serif rep" id="rep"></div>
+  <button class="btn g hid" id="more">ئاواتێکی تر</button>
+</section>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+  /* ✍️ سوێند و ڕستەکان: لێرە دەتوانیت بیانگۆڕیت */
+  const VOWS = [
+    'بەڵێن دەدەم ڕۆژانە ڕێزت بگرم و بتپارێزم، و هەمیشە ئاگادارت بم 💍',
+    'بەڵێن دەدەم دەنگم بەرز نەکەمەوە، و هەر کێشەیەک بە ئارامی و بە چایەکەوە چارەسەر بکەین ☕',
+    'بەڵێن دەدەم هەموو ڕۆژێک نازت هەڵبگرم، و بە ماچ و باوەش دەستپێکی ڕۆژەکەت بکەم 💋',
+    'بەڵێن دەدەم کاتێک ماندووم، هەرگیز نەهێڵم هەست بکەیت گرنگ نیت، و بە قسەی خۆش بەخێرهاتنت بکەم 🤍',
+    'بەڵێن دەدەم هەتا دوا هەناسە، هەمان ئەو کەسە بم کە خۆشم دەویستیت 💗'
+  ];
+  const YES = 'بەڵێ! و ئەگەر خودا بیەوێت، هەموو سوێندێک ڕاست دەبێت 💗';
+  const REPLY = ['ئاواتەکەت لای منە، و ئەنجامی دەدەم 💗', 'ئەم ئاواتە جوانترین شتە کە خوێندمەوە 🥹', 'بەیەکەوە دەیکەین بە ڕاست، هەنگاو بە هەنگاو 🌟', 'فانووسەکەت گەیشتە ئاسمان، و من هەست پێدەکەم 🏮'];
+  /* ========================================================= */
+  const KEY = 'sumaya_wedding_v1'; let W = {wishes: []}; try { W = Object.assign(W, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const saveW = () => { try { localStorage.setItem(KEY, JSON.stringify(W)); } catch (e) {} };
+  const stars = $('stars'); for (let i = 0; i < 50; i++){ const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 70 + '%'; s.style.animationDelay = Math.random() * 3 + 's'; stars.appendChild(s); }
+  const go = n => document.querySelectorAll('.st').forEach((e, i) => e.classList.toggle('act', i === n - 1));
+  const fade = (el, t) => { el.style.opacity = 0; setTimeout(() => { el.textContent = t; el.style.opacity = 1; }, 450); };
+  /* مۆسیقای نەرم (بێ فایل) */
+  let ac; const NOTES = [523, 587, 659, 784, 880, 1047];
+  function note(f, d){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(.12, ac.currentTime + .05); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + (d || 1.6)); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (d || 1.6)); } catch (e) {} }
+
+  /* ١: ڕێڕەو */
+  let i = 0, busy = false; const sc = $('scene');
+  function petals(){ for (let k = 0; k < 10; k++){ const p = document.createElement('span'); p.className = 'pt'; p.textContent = ['🌹', '🌸', '🤍'][k % 3]; p.style.left = (10 + Math.random() * 80) + '%'; p.style.animationDelay = (Math.random() * 1.5) + 's'; sc.appendChild(p); setTimeout(() => p.remove(), 6000); } }
+  $('step').onclick = () => {
+    if (busy) return; busy = true; vib(30); note(NOTES[i % NOTES.length]); petals();
+    const h = sc.clientHeight; $('ss').style.bottom = (3 + (i + 1) / VOWS.length * 72) + '%'; $('ss').style.transform = 'scale(' + (1 - (i + 1) * .07) + ')';
+    setTimeout(() => fade($('vow'), VOWS[i]), 700);
+    setTimeout(() => { i++; busy = false; if (i >= VOWS.length){ $('step').classList.add('hid'); setTimeout(() => go(2), 2600); } }, 3200);
+  };
+
+  /* ٢: ئەنگوستیلە */
+  let hold = 0, hId = null, done = false; const circ = $('ringBtn').querySelector('circle');
+  function tick(){ if (done) return; hold = Math.min(1, hold + .02); circ.style.strokeDashoffset = 439.8 * (1 - hold); if (hold >= 1){ done = true; vib([60, 40, 160]); [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => note(f, 2.4), k * 220)); fade($('yes'), YES); setTimeout(() => $('n2').classList.remove('hid'), 2500); return; } hId = requestAnimationFrame(tick); }
+  const rb = $('ringBtn');
+  rb.addEventListener('pointerdown', e => { e.preventDefault(); if (!done){ cancelAnimationFrame(hId); tick(); } });
+  const rel = () => { if (done) return; cancelAnimationFrame(hId); (function back(){ if (done || hold <= 0) return; hold = Math.max(0, hold - .04); circ.style.strokeDashoffset = 439.8 * (1 - hold); requestAnimationFrame(back); })(); };
+  rb.addEventListener('pointerup', rel); rb.addEventListener('pointercancel', rel); rb.addEventListener('pointerleave', rel);
+  $('n2').onclick = () => go(3);
+
+  /* ٣: فانووس */
+  function lantern(text, fresh){
+    const l = document.createElement('div'); l.className = 'ln'; l.textContent = '🏮'; l.style.left = (8 + Math.random() * 78) + '%'; $('sky').appendChild(l);
+    if (fresh){ requestAnimationFrame(() => requestAnimationFrame(() => { l.style.bottom = (45 + Math.random() * 38) + '%'; l.classList.add('up'); })); }
+    else { l.style.transition = 'none'; l.style.bottom = (45 + Math.random() * 38) + '%'; l.style.transform = 'scale(.5)'; l.style.opacity = .8; }
+  }
+  W.wishes.slice(-6).forEach(w => lantern(w, false));
+  $('fly').onclick = () => {
+    const t = $('wish').value.trim(); if (!t){ $('wish').focus(); return; }
+    W.wishes.push(t); saveW(); lantern(t, true); vib([40, 60, 120]); note(659, 2.2); note(988, 2.8);
+    $('wish').value = ''; $('fly').classList.add('hid'); $('wish').classList.add('hid');
+    setTimeout(() => { fade($('rep'), REPLY[(W.wishes.length - 1) % REPLY.length]); $('more').classList.remove('hid'); }, 2000);
+  };
+  $('more').onclick = () => { $('more').classList.add('hid'); $('rep').textContent = ''; $('fly').classList.remove('hid'); $('wish').classList.remove('hid'); };
+})();
+</script>
+</body>
+</html>

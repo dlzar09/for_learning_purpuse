@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf5f2">
+<title>دەفتەری ئێمە 📔</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{overflow-y:auto}
+  main{max-width:480px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 18px 60px}
+  h1{font-size:1.5rem;margin:0;text-align:center;line-height:1.6} .sub{text-align:center;color:var(--soft);font-size:.85rem;margin:0 0 16px}
+  .page{padding:18px;margin-bottom:16px;background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}
+  .q{font-size:1.25rem;line-height:2;margin:0 0 8px;text-align:center;color:var(--rose)}
+  .moods{display:flex;gap:8px;justify-content:center;margin:8px 0}
+  .m{font-size:1.6rem;width:48px;height:48px;border-radius:50%;border:2px solid transparent;background:var(--card);cursor:pointer}
+  .m.on{border-color:var(--rose);transform:scale(1.12)}
+  textarea{width:100%;min-height:130px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 1.05rem/2 'Vazirmatn',sans-serif;padding:12px;resize:none;direction:rtl}
+  .row{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  #reply{display:none;margin:0 0 14px;padding:14px 18px;text-align:center;font-size:1.2rem;line-height:2;border:1px dashed var(--rose);border-radius:20px;animation:up .6s ease} #reply small{display:block;color:var(--soft);font:400 .75rem 'Vazirmatn',sans-serif}
+  .e{padding:14px 16px;margin-bottom:10px} .e small{color:var(--soft);font-size:.78rem} .e p{margin:4px 0 0;font-size:1.05rem;line-height:2;white-space:pre-wrap}
+  .e b{float:left;font-size:1.3rem} h2{font-size:1.1rem;margin:22px 0 10px}
+  #tip{font-size:.8rem;color:var(--soft);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>دەفتەری ئێمە 📔</h1>
+  <p class="sub" id="date"></p>
+  <div class="card page">
+    <p class="q serif" id="q"></p>
+    <div class="moods" id="moods"></div>
+    <textarea id="txt" placeholder="لێرە بنووسە، هەرچی لە دڵتدایە..."></textarea>
+    <div class="row"><button class="btn" id="save">لاپەڕەکە هەڵبگرە 💗</button></div>
+  </div>
+  <div id="reply" class="serif"><small>وەڵامی D</small><span id="rt"></span></div>
+  <h2 id="hh" style="display:none">لاپەڕەکانی ئێمە</h2>
+  <div id="list"></div>
+  <div class="row"><button class="btn ghost" id="send" style="display:none">ناردنی لاپەڕەکان بۆ D 💌</button></div>
+  <p id="tip"></p>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const toKu = v => String(v).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const vib = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+  /* ✍️ پرسیارەکان و وەڵامەکانی D: لێرە دەتوانیت بیانگۆڕیت */
+  const PROMPTS = [
+    'ئەمڕۆ چی وای کرد زەردەخەنە بکەیت؟ 😊',
+    'ئەگەر ئەمڕۆ بتوانیت شتێک لە من داوا بکەیت، چی دەبێت؟ 💭',
+    'کام ساتی ئەمڕۆ دەتەوێت لە بیرت بمێنێتەوە؟ 🌷',
+    'چی هەیە کە دەتەوێت بزانم، بەڵام نەتوتووە؟ 🤍',
+    'ئەگەر بتوانین ئێستا پێکەوە بین، چی دەکەین؟ 🫂',
+    'ئەمڕۆ بە چ هەستێک ڕۆژەکەت تەواو دەکەیت؟ 🌙',
+    'کام یادگارییەکی ئێمە ئەمڕۆ هاتە بیرت؟ 📷'
+  ];
+  const REPLIES = ['خوێندمەوە گیانم، و دڵم گەرم بوو 💗', 'ئەو وشانەت لەناو دڵمدا هەڵگیران، سوپاس 🤍', 'هەموو وشەیەکت بۆ من گرنگە، و بەنرخە 🌹', 'ئەمە جوانترین لاپەڕەی ئەمڕۆ بوو ✨', 'دەمەوێت باوەشت پێدا بکەم لەسەر ئەم وشانە 🫂'];
+  const MOODS = ['😍', '🥰', '😌', '🥹', '😴'];
+  /* ========================================================= */
+  const KEY = 'sumaya_diary_v1'; let L = []; try { L = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  const dt = new Date(), ds = toKu(dt.getFullYear() + '/' + (dt.getMonth() + 1) + '/' + dt.getDate());
+  $('date').textContent = ds; $('q').textContent = PROMPTS[Math.floor(dt / 864e5) % PROMPTS.length];
+  let mood = null; MOODS.forEach(m => { const b = document.createElement('button'); b.className = 'm'; b.textContent = m; b.onclick = () => { mood = m; document.querySelectorAll('.m').forEach(x => x.classList.toggle('on', x === b)); vib(15); }; $('moods').appendChild(b); });
+  function render(){
+    $('list').innerHTML = ''; $('hh').style.display = $('send').style.display = L.length ? '' : 'none';
+    L.slice().reverse().forEach(e => { const d = document.createElement('div'); d.className = 'card e'; d.innerHTML = '<b>' + (e.m || '') + '</b><small>' + e.d + '</small><p></p>'; d.querySelector('p').textContent = e.t; $('list').appendChild(d); });
+  }
+  $('save').onclick = () => {
+    const t = $('txt').value.trim(); if (!t){ $('txt').focus(); return; }
+    L.push({d: ds, t: t, m: mood}); try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {}
+    $('txt').value = ''; mood = null; document.querySelectorAll('.m').forEach(x => x.classList.remove('on')); vib([40, 60, 100]);
+    $('rt').textContent = REPLIES[(L.length - 1) % REPLIES.length]; $('reply').style.display = 'block'; render(); scrollTo({top: 0, behavior: 'smooth'});
+  };
+  $('send').onclick = () => {
+    const t = 'دەفتەری ئێمە 📔\n\n' + L.slice(-5).map(e => (e.m || '') + ' ' + e.d + '\n' + e.t).join('\n\n');
+    if (navigator.share) navigator.share({text: t}).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { $('tip').textContent = 'کۆپی کرا ✅ بیخە ناو واتساپ'; }).catch(() => { $('tip').textContent = t; });
+    else $('tip').textContent = t;
+  };
+  render();
+})();
+</script>
+</body>
+</html>
